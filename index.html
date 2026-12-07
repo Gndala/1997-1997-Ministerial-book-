@@ -7,11 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="إنذارات الغياب">
+<meta name="apple-mobile-web-app-title" content="البوابة الإدارية">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<title>إنذارات الغياب — إعدادية أم القصر للبنين</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>البوابة الإدارية — إعدادية أم القصر للبنين</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -291,6 +292,15 @@ td input[type=checkbox]{width:18px;height:18px}
 .g-sum b{color:#fff}
 .g-sum.ok{background:linear-gradient(#2c9a62,#17693f)}
 .g-sum.no{background:linear-gradient(#d23a47,#98131f)}
+.g-ex{position:absolute;left:80px;top:866px;width:634px;color:#1f2740}
+.g-ex .gx-l{height:var(--rh,22px);line-height:var(--rh,22px);white-space:nowrap;overflow:hidden;font-weight:600}
+.g-ex .gx-l .hl{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;font-weight:800;color:#14284f}
+.g-ex .gx-h,.g-ex .gx-r{display:flex;height:var(--rh,22px);line-height:var(--rh,22px)}
+.g-ex .gx-h{color:#fff;font-weight:700;background:linear-gradient(#2c4a86,#162a55);border-radius:6px 6px 0 0}
+.g-ex .gx-r{background:rgba(255,252,242,.9);border:1px solid #cdb67a;border-top:0;font-weight:600;color:#14284f}
+.g-ex .gx-h span,.g-ex .gx-r span{padding:0 8px;overflow:hidden;white-space:nowrap;text-align:center;box-sizing:border-box}
+.g-ex .c1{flex:2.2}.g-ex .c2{flex:1.1}.g-ex .c3{flex:1.2}.g-ex .c4{flex:2.2}
+.g-ex .gx-r span+span{border-right:1px solid #cdb67a}
 .g-dir{position:absolute;left:62px;width:160px;top:1019px;text-align:center;font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;font-weight:800;font-size:16px;line-height:24px;color:#14284f}
 .g-sch{position:absolute;left:452px;top:214px;width:240px;text-align:center;white-space:nowrap;font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;font-weight:800;line-height:20px;color:#1b2a4a}
 .g-by{position:absolute;right:118px;top:1028px;font-size:10.5px;font-weight:600;line-height:16px;color:#7a7f8e}
@@ -574,7 +584,7 @@ main{max-width:1280px;width:100%;margin:0 auto;padding:22px 28px 60px}
       <rect x="13" y="43" width="15" height="3" rx="1.5" fill="#b8c3de"/>
     </svg>
     <div>
-      <h1>إنذارات الغياب</h1>
+      <h1>البوابة الإدارية</h1>
       <p id="schoolLine"></p>
       <p class="dsg">تصميم وتطوير: علي محمد دينار</p>
     </div>
@@ -592,6 +602,9 @@ main{max-width:1280px;width:100%;margin:0 auto;padding:22px 28px 60px}
     <button data-tab="stp"><i>🖼️</i>استمرارية طالب + صورة</button>
     <button data-tab="med"><i>🩺</i>تأييد الفحص الطبي</button>
     <button data-tab="oth"><i>✉️</i>كتب أخرى</button>
+    <button data-tab="rel"><i>📤</i>انفكاك موظف / مدرس</button>
+    <button data-tab="mub"><i>📥</i>مباشرة موظف / مدرس</button>
+    <button data-tab="man"><i>✍️</i>كتابة كتاب يدوي</button>
     <div class="grp">أدوات</div>
     <button data-tab="seat"><i>🪑</i>موزع الجلوس</button>
     <div class="grp">النظام</div>
@@ -747,6 +760,7 @@ main{max-width:1280px;width:100%;margin:0 auto;padding:22px 28px 60px}
           <label class="f">الرقم الامتحاني<input id="g_exam" inputmode="numeric"></label>
           <label class="f">النتيجة<select id="g_res"><option>النجاح</option><option>الرسوب</option></select></label>
           <label class="f">الدور<select id="g_round"><option>الأول</option><option>الثاني</option><option>الثالث</option></select></label>
+          <details class="f wide" id="g_more" style="border:1px dashed #c3cde0;border-radius:12px;padding:10px 12px"><summary style="cursor:pointer;font-weight:700">بيانات إضافية أسفل الجدول (اختيارية)</summary><div class="form" style="margin-top:10px"><label class="f wide">الغرض من الوثيقة<input id="g_purpose" placeholder="مثال: للتقديم إلى ..."></label><div class="f wide">الوثائق التي زُوِّد بها<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:6px"><input id="g_d0_n" placeholder="الوثيقة"><input id="g_d0_no" placeholder="الرقم"><input type="date" id="g_d0_d" title="التاريخ"><input id="g_d0_by" placeholder="الجهة"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:6px"><input id="g_d1_n" placeholder="الوثيقة"><input id="g_d1_no" placeholder="الرقم"><input type="date" id="g_d1_d" title="التاريخ"><input id="g_d1_by" placeholder="الجهة"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:6px"><input id="g_d2_n" placeholder="الوثيقة"><input id="g_d2_no" placeholder="الرقم"><input type="date" id="g_d2_d" title="التاريخ"><input id="g_d2_by" placeholder="الجهة"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:6px"><input id="g_d3_n" placeholder="الوثيقة"><input id="g_d3_no" placeholder="الرقم"><input type="date" id="g_d3_d" title="التاريخ"><input id="g_d3_by" placeholder="الجهة"></div><p class="hint" style="margin-top:6px">لكل صف: الوثيقة، الرقم، التاريخ، الجهة. الصفوف الفارغة لا تظهر في الورقة.</p></div><label class="f">سنوات الرسوب<input id="g_fail" placeholder="مثال: 2022 - 2023"></label><label class="f">تاريخ ترك المدرسة<input type="date" id="g_leave"></label><label class="f wide">سنوات الترك<input id="g_leavey" placeholder="مثال: سنتان"></label></div></details>
           <label class="f">حجم خط النص <b class="chip" id="g_fstv"></b><input type="range" id="g_fst" min="13" max="18" step="0.5" value="15.5"></label>
           <label class="f">حجم خط الجدول <b class="chip" id="g_fsbv"></b><input type="range" id="g_fsb" min="80" max="130" step="5" value="100"></label>
           <div class="f wide frbox" id="frbox-grad"></div>
@@ -842,6 +856,9 @@ main{max-width:1280px;width:100%;margin:0 auto;padding:22px 28px 60px}
 <section id="tab-stp" hidden></section>
 <section id="tab-med" hidden></section>
 <section id="tab-oth" hidden></section>
+<section id="tab-rel" hidden></section>
+<section id="tab-mub" hidden></section>
+<section id="tab-man" hidden></section>
 
 <!-- ================= الأرشيف ================= -->
 <section id="tab-archive" hidden>
@@ -890,6 +907,24 @@ main{max-width:1280px;width:100%;margin:0 auto;padding:22px 28px 60px}
         <select id="s_dig"><option value="ar">هندية ٠١٢٣</option><option value="en">إنجليزية 0123</option></select></label>
     </div>
     <div class="bar" style="margin-top:18px"><button class="btn teal" id="s_save">حفظ الإعدادات</button></div>
+  </div>
+  <div class="slab" style="max-width:860px">
+    <h2>شعار الكتب</h2>
+    <p class="hint" style="margin-top:0">ارفع شعارك (يفضّل PNG بخلفية شفافة)، ثم اختر التصميم وحرّك الشعار فوق الورقة بالسحب أو بالمنزلقات. الشعار الأصلي المطبوع داخل صورة التصميم لا يُحذف، لذلك فعّل «قاعدة خلف الشعار» لتغطيته، أو اختر تصميماً بدون شعار مثل «الأهوار — بدون شعار».</p>
+    <div class="bar"><input type="file" id="lg_file" accept="image/*" hidden><button class="btn teal sm" id="lg_pick" type="button">اختيار شعار</button><button class="btn soft sm" id="lg_rm" type="button" hidden>إزالة الشعار</button></div>
+    <div id="lg_ctl" hidden>
+      <div class="form" style="margin-top:14px">
+        <label class="f wide">الصفحة / التصميم<select id="lg_key"></select></label>
+        <label class="chkrow wide"><input type="checkbox" id="lg_on"> إظهار الشعار المخصص في هذا التصميم</label>
+        <label class="f">الحجم <b class="chip" id="lg_sv"></b><input type="range" id="lg_s" min="30" max="320" step="2"></label>
+        <label class="f">قاعدة خلف الشعار<select id="lg_plate"><option value="">بدون</option><option value="white">دائرة بيضاء</option><option value="paper">دائرة بلون الورق</option></select></label>
+        <label class="f">الموضع الأفقي<input type="range" id="lg_x" min="0" max="794" step="1"></label>
+        <label class="f">الموضع العمودي<input type="range" id="lg_y" min="0" max="1122" step="1"></label>
+        <label class="chkrow wide"><input type="checkbox" id="lg_exp"> استخدامه أيضاً في كتاب فصل الغياب بدل شعار الوزارة</label>
+      </div>
+      <p class="hint">المعاينة أدناه تُظهر خلفية التصميم الحقيقية. اضغط أو اسحب عليها لوضع مركز الشعار. الإعدادات تُحفظ لكل تصميم على حدة.</p>
+      <div id="lg_stage" style="position:relative;width:100%;max-width:420px;margin:10px auto 0;overflow:hidden;border:1px solid #c3cde0;border-radius:10px;touch-action:none;cursor:crosshair;background:#fff"></div>
+    </div>
   </div>
   <div class="slab" style="max-width:860px">
     <h2>رموز الأقسام</h2>
@@ -1067,6 +1102,9 @@ function pageHTML(rec){
  if(rec.kind==='calib')return calibHTML(rec);
  if(rec.kind==='sit'||rec.kind==='stu'||rec.kind==='stp'||rec.kind==='med')return letterPageHTML(rec);
  if(rec.kind==='oth')return othPageHTML(rec);
+ if(rec.kind==='rel')return relPageHTML(rec);
+ if(rec.kind==='mub')return mubPageHTML(rec);
+ if(rec.kind==='man')return manPageHTML(rec);
  if(rec.kind==='grad')return gradPageHTML(rec);
  const fe=rec.tpl==='frame'?frEff('slip',rec.frame):'';
  return '<div class="page t-'+rec.tpl+(rec.tpl==='frame'?' t-cert'+frClass('slip',fe):'')+'">'+(rec.tpl==='cert'?certHeader(rec):'')+(rec.tpl==='frame'&&rec.nameOn?nameOverlay('turq',rec.snap):'')+slipHTML('warn',rec)+'<div class="cutline"></div><div class="cutlbl">✂ قص من هنا</div>'+slipHTML('pledge',rec)+'</div>';
@@ -1195,7 +1233,7 @@ async function renderImgs(recs,onp){
 }
 const SPEC_A4={w:794,h:1122,mmW:210,mmH:297,scale:2,k:1};
 function pageSpec(rec){
- if(rec&&(rec.kind==='sit'||rec.kind==='stu'||rec.kind==='stp'||rec.kind==='med'||rec.kind==='oth')){
+ if(rec&&(rec.kind==='sit'||rec.kind==='stu'||rec.kind==='stp'||rec.kind==='med'||rec.kind==='oth'||rec.kind==='rel'||rec.kind==='mub'||rec.kind==='man')){
   const M=designMetrics(rec.design,rec.kind),land=M.o==='l',sz=rec.size||(land?'A4T':'A4');
   if(land&&(sz==='A4T'||sz==='A4H'||sz==='A4H2'))return SPEC_A4;
   const dim={A5:land?[210,148.5]:[148.5,210],A4:land?[297,210]:[210,297],A3:land?[420,297]:[297,420]}[sz]||(land?[210,148.5]:[210,297]),k=dim[0]/210;
@@ -1213,7 +1251,7 @@ function pdfFrom(imgs,specs){
  return pdf;
 }
 const safe=s=>String(s).replace(/[\\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim();
-const fname=r=>r.kind==='exp'?'فصل بالغياب - '+safe(r.name||'طالب')+'.pdf':r.kind==='oth'?((OTH[r.otype]||{name:'كتاب'}).name+' - '+safe(r.name||'—')+'.pdf'):(r.kind==='sit'||r.kind==='stu'||r.kind==='stp'||r.kind==='med')?(LCFG[r.kind].sub+' - '+safe(r.name||'طالب')+'.pdf'):r.kind==='cont'?'تأييد استمرارية - '+safe(r.name||'موظف')+'.pdf':r.kind==='grad'?'تأييد تخرج - '+safe(r.name||'طالب')+'.pdf':pad(r.no)+' - '+safe(r.name)+'.pdf';
+const fname=r=>r.kind==='exp'?'فصل بالغياب - '+safe(r.name||'طالب')+'.pdf':r.kind==='man'?('كتاب - '+safe(r.name||r.subj||'يدوي')+'.pdf'):r.kind==='mub'?('مباشرة - '+safe(r.name||'—')+'.pdf'):r.kind==='rel'?('انفكاك - '+safe(r.name||'—')+'.pdf'):r.kind==='oth'?((OTH[r.otype]||{name:'كتاب'}).name+' - '+safe(r.name||'—')+'.pdf'):(r.kind==='sit'||r.kind==='stu'||r.kind==='stp'||r.kind==='med')?(LCFG[r.kind].sub+' - '+safe(r.name||'طالب')+'.pdf'):r.kind==='cont'?'تأييد استمرارية - '+safe(r.name||'موظف')+'.pdf':r.kind==='grad'?'تأييد تخرج - '+safe(r.name||'طالب')+'.pdf':pad(r.no)+' - '+safe(r.name)+'.pdf';
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
 async function exportRecs(recs,mode){
  if(!libsOK()){toast('تعذّر تحميل مكتبات PDF. تأكد من اتصال الإنترنت ثم أعد فتح الصفحة');return false}
@@ -1332,7 +1370,7 @@ $('#s_save').onclick=()=>{
  store.settings.schoolEnAuto=$('#s_enAuto').checked;if(store.settings.schoolEnAuto){const en=enName(store.settings.school);if(en)store.settings.schoolEn=en}
  saveSettings();loadSettingsForm();applyBrand();updateCount();renderPreview();fillYears();renderGradPreview();renderGrads();fillCYears();renderContPreview();renderConts();renderFrameBox('grad');renderFrameBox('cont');renderFrameBox('slip');resetIdle();toast('تم حفظ الإعدادات');
 };
-function applyBrand(){$('#schoolLine').textContent=store.settings.school;document.title='إنذارات الغياب — '+store.settings.school}
+function applyBrand(){$('#schoolLine').textContent=store.settings.school;document.title='البوابة الإدارية — '+store.settings.school}
 
 /* ---------- tabs ---------- */
 /* ---------- staff continuity confirmation ---------- */
@@ -1369,7 +1407,7 @@ function contPageHTML(rec){
   const M=LD[fe];
   return letterHTML({d:fe,sec:'cont',M,D,fs:rec.fs||M.fs,no:rec.no,date:rec.date,photo:'',photoOn:false,toHTML:'<span class="hl">إلى /</span> '+val(rec.to,230),subjectHTML:'<b>م / تأييد استمرارية ('+esc(rec.type)+')</b>',typeLine:'('+esc(rec.type)+')',greet:'تحية طيبة...',para:'نؤيد لكم بأن '+(fem?'السيدة':'السيد')+' ('+val(rec.name,190)+') '+mid+' '+(fem?t.f:t.m)+' للعام الدراسي ('+val(rec.year,90,true)+') '+tail,closing:'للتفضل بالعلم والاطلاع مع التقدير',director:sn.director});
  }
- return '<div class="page t-cont'+frClass('cont',fe)+'">'+(fe!=='default'&&rec.nameOn?nameOverlay('turq',sn):'')+
+ return '<div class="page t-cont'+frClass('cont',fe)+'">'+logoOverlay('cont')+(fe!=='default'&&rec.nameOn?nameOverlay('turq',sn):'')+
   '<div class="c-meta"><div><span>العدد:</span><span class="v">'+D(esc(rec.no||''))+'</span></div><div><span>التاريخ:</span><span class="v">'+(rec.date?D(fmtDate(rec.date)):'')+'</span></div></div>'+
   '<div class="c-body" style="font-size:'+fs+'px">'+
    '<div class="c-top"><div><span class="hl">إلى /</span> '+val(rec.to,200)+'</div><div><b>م / تأييد استمرارية ('+esc(rec.type)+')</b></div></div>'+
@@ -1517,7 +1555,7 @@ function enName(ar){
  }
  return [out.join(' '),priv?'PRIVATE':'',type,gender].filter(Boolean).join(' ').toUpperCase();
 }
-const FRS_KEYS=['grad','cont','slip','sit','stu','stp','med','oth'];
+const FRS_KEYS=['grad','cont','slip','sit','stu','stp','med','oth','rel','mub','man'];
 store.frames=Object.assign({},LS.get('inzar.frames',{}));
 FRS_KEYS.forEach(k=>{store.frames[k]=Object.assign({sel:k==='slip'?'new':'default',nameOn:false},store.frames[k])});
 if(!LS.get('inzar.mig.d4',0)){if(store.frames.cont.sel==='default')store.frames.cont.sel='d4';LS.set('inzar.mig.d4',1);LS.set('inzar.frames',store.frames)}
@@ -1620,11 +1658,76 @@ const LD={
 LD.d6=Object.assign({},LD.d2);
 LD.cP=Object.assign({},LD.d2,{lc:'#14284f'});
 LD.cL={o:'l',W:794,H:561,lc:'#14284f',fs:15,box:{l:70,t:176,w:654,h:296},meta:{m:'draw',l:70,t:136,w:170},dir:{m:'ln',l:70,t:478,w:200},by:{l:320,t:530}};
-const FRORI={};['sit','stu','stp','med','oth'].forEach(k=>{FRORI[k]=LS.get('inzar.frameori.'+k,'p')});
+const FRORI={};['sit','stu','stp','med','oth','rel','mub','man'].forEach(k=>{FRORI[k]=LS.get('inzar.frameori.'+k,'p')});
 function designMetrics(d,sec){
  if(d==='custom')return FRORI[sec]==='l'?LD.cL:LD.cP;
  return LD[d]||LD.d6;
 }
+/* ---------- شعار الكتب المخصص ---------- */
+store.logoImg=LS.get('inzar.logoimg','');
+store.logoCfg=LS.get('inzar.logocfg',{});
+const LG_KEYS=[['d1',LD_NAMES.d1],['d2',LD_NAMES.d2],['d3',LD_NAMES.d3],['d4',LD_NAMES.d4],['d5',LD_NAMES.d5],['d6',LD_NAMES.d6],['grad','تأييد تخرج'],['cont','تأييد استمرارية مدرس/موظف']];
+const lg={key:'d6'};
+function lgDim(key){const M=LD[key];return M?{W:M.W,H:M.H}:{W:794,H:1122}}
+function lgCfg(key){const d=lgDim(key),c=store.logoCfg[key]||{};return {on:!!c.on,x:c.x!==undefined?c.x:Math.round(d.W/2),y:c.y!==undefined?c.y:75,s:c.s||96,plate:c.plate||''}}
+function logoOverlay(key,force){
+ const img=store.logoImg;if(!img||!key)return '';
+ const c=lgCfg(key);if(!c.on&&!force)return '';
+ const pc=c.plate==='white'?'#fff':c.plate==='paper'?'#fbf5e4':'';
+ const bg=pc?"url('"+img+"') center/84% no-repeat,"+pc:"url('"+img+"') center/contain no-repeat";
+ return '<div class="lg-ov" style="position:absolute;left:'+Math.round(c.x-c.s/2)+'px;top:'+Math.round(c.y-c.s/2)+'px;width:'+c.s+'px;height:'+c.s+'px;'+(pc?'border-radius:50%;':'')+'background:'+bg+'"></div>';
+}
+function expLogoSrc(){const c=store.logoCfg.exp;return store.logoImg&&c&&c.on?store.logoImg:EXLOGO}
+function lgSave(){LS.set('inzar.logocfg',store.logoCfg)}
+function lgSet(p){store.logoCfg[lg.key]=Object.assign(lgCfg(lg.key),p);lgSave();lgSync()}
+function lgPreview(){
+ const d=lgDim(lg.key),st=$('#lg_stage'),w=st.clientWidth||320,k=w/d.W;
+ st.style.height=Math.round(d.H*k)+'px';
+ const cls=LD[lg.key]?'lt lt-'+lg.key:(lg.key==='grad'?'t-grad':'t-cont');
+ st.innerHTML='<div class="page '+cls+'" style="position:absolute;left:0;top:0;margin:0;width:'+d.W+'px;height:'+d.H+'px;transform-origin:0 0;transform:scale('+k+')">'+logoOverlay(lg.key,true)+'</div>';
+}
+function lgSync(){
+ const has=!!store.logoImg;$('#lg_ctl').hidden=!has;$('#lg_rm').hidden=!has;
+ if(!has)return;
+ const d=lgDim(lg.key),c=lgCfg(lg.key);
+ $('#lg_key').value=lg.key;$('#lg_on').checked=c.on;$('#lg_x').max=d.W;$('#lg_y').max=d.H;
+ $('#lg_x').value=c.x;$('#lg_y').value=c.y;$('#lg_s').value=c.s;$('#lg_plate').value=c.plate;$('#lg_sv').textContent=c.s;
+ $('#lg_exp').checked=!!(store.logoCfg.exp&&store.logoCfg.exp.on);
+ lgPreview();
+}
+$('#lg_key').innerHTML=LG_KEYS.map(k=>'<option value="'+k[0]+'">'+k[1]+'</option>').join('');
+$('#lg_key').onchange=e=>{lg.key=e.target.value;lgSync()};
+$('#lg_pick').onclick=()=>$('#lg_file').click();
+$('#lg_file').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const im=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=fr.result};fr.onerror=rej;fr.readAsDataURL(f)});
+  const k=Math.min(1,512/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const d=/png|webp|gif|svg/i.test(f.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.9);
+  if(!LS.set('inzar.logoimg',d))return;
+  store.logoImg=d;lgSet({on:true});toast('تم رفع الشعار — حرّكه فوق الورقة ثم فعّله للتصاميم التي تريدها');
+ }catch(err){toast('تعذّر قراءة الصورة')}
+});
+$('#lg_rm').onclick=()=>{if(!confirm('إزالة الشعار المخصص من كل الكتب؟'))return;LS.set('inzar.logoimg','');store.logoImg='';lgSync();toast('تمت إزالة الشعار')};
+$('#lg_on').onchange=e=>lgSet({on:e.target.checked});
+$('#lg_s').oninput=e=>lgSet({s:+e.target.value});
+$('#lg_x').oninput=e=>lgSet({x:+e.target.value});
+$('#lg_y').oninput=e=>lgSet({y:+e.target.value});
+$('#lg_plate').onchange=e=>lgSet({plate:e.target.value});
+$('#lg_exp').onchange=e=>{store.logoCfg.exp={on:e.target.checked};lgSave()};
+{
+ const st=$('#lg_stage');let drag=false;
+ const mv=e=>{const r=st.getBoundingClientRect(),d=lgDim(lg.key),k=d.W/r.width;
+  lgSet({x:Math.round(Math.max(0,Math.min(d.W,(e.clientX-r.left)*k))),y:Math.round(Math.max(0,Math.min(d.H,(e.clientY-r.top)*k))),on:true})};
+ st.addEventListener('pointerdown',e=>{drag=true;try{st.setPointerCapture(e.pointerId)}catch(x){}mv(e)});
+ st.addEventListener('pointermove',e=>{if(drag)mv(e)});
+ st.addEventListener('pointerup',()=>{drag=false});st.addEventListener('pointercancel',()=>{drag=false});
+}
+if(window.ResizeObserver)new ResizeObserver(()=>{if(store.logoImg&&$('#lg_stage').clientWidth)lgPreview()}).observe($('#lg_stage'));
+lgSync();
+
 function letterHTML(o){
  const M=o.M||designMetrics(o.d,o.sec),D=o.D,W=M.W,H=M.H,photo=!!(o.photoOn&&M.ph),useP=photo&&!!M.boxP,dy=+o.dy||0;
  const b0=useP?M.boxP:M.box,b={l:b0.l,t:b0.t+dy,w:b0.w,h:Math.max(60,b0.h-dy)};
@@ -1633,6 +1736,7 @@ function letterHTML(o){
  const cst=off>0?'padding-right:'+(2*off)+'px':off<0?'padding-left:'+(-2*off)+'px':'';
  const noH=D(esc(o.no||'')),dtH=o.date?D(fmtDate(o.date)):'';
  let h='<div class="page lt lt-'+(o.d==='custom'?'cust fr-c-'+o.sec:o.d)+'" style="width:'+W+'px;height:'+H+'px;--lc:'+M.lc+'">';
+ h+=logoOverlay(o.d);
  const mt=M.meta;
  if(mt.m==='baked')h+='<div class="lt-v" style="left:'+mt.no.l+'px;top:'+mt.no.t+'px;width:'+mt.no.w+'px">'+noH+'</div><div class="lt-v" style="left:'+mt.date.l+'px;top:'+mt.date.t+'px;width:'+mt.date.w+'px">'+dtH+'</div>';
  else h+='<div class="lt-meta" style="left:'+mt.l+'px;top:'+mt.t+'px;width:'+mt.w+'px"><div><span>العدد:</span><span class="v">'+noH+'</span></div><div><span>التاريخ:</span><span class="v">'+dtH+'</span></div></div>';
@@ -1642,7 +1746,7 @@ function letterHTML(o){
  const C=x=>'<div class="c" style="'+cst+'">'+x+'</div>';
  if(M.bakedSubj){if(o.typeLine)inner+=C('<b>'+o.typeLine+'</b>')}
  else inner+=C(o.toHTML)+C(o.subjectHTML);
- inner+='<div class="hi"><span class="hl">'+o.greet+'</span></div><div class="para">'+o.para+'</div>'+(o.extra||'')+'<div class="end">'+o.closing+'</div>';
+ inner+=(o.greet?'<div class="hi"><span class="hl">'+o.greet+'</span></div>':'')+'<div class="para">'+o.para+'</div>'+(o.extra||'')+'<div class="end">'+o.closing+'</div>';
  h+='<div class="lt-box" style="left:'+b.l+'px;top:'+b.t+'px;width:'+b.w+'px;height:'+b.h+'px;font-size:'+o.fs+'px">'+inner+'</div>';
  if(M.bakedSubj)h+='<div class="lt-box" style="left:'+M.toBox.l+'px;top:'+(M.toBox.t+dy)+'px;width:'+M.toBox.w+'px;height:76px;text-align:center;font-size:'+o.fs+'px">'+o.toHTML+'</div>';
  const d=M.dir;
@@ -2090,6 +2194,696 @@ function makeOtherSection(){
 }
 const OTHS=makeOtherSection();
 
+/* ---------- انفكاك موظف / مدرس (rel) ---------- */
+const REL={
+ r1:{name:'انفكاك',subject:'م / انفكاك',greet:'',issuer:'',close:'للتفضل بالعلم مع التقدير',
+  tpl:'إشارة إلى كتابكم المرقم ({رقم_الكتاب}) في تاريخ ({تاريخ_الكتاب}) الصادر من ({الجهة})، تم انفكاك السيد ({الاسم}) {الصفة} {التفاصيل} من مدرستنا يوم ({اليوم}) الموافق ({الموعد}) الساعة ({الوقت}) {الفترة}.',
+  show:['pk','title','spec','time','period']},
+ r2:{name:'انفكاك — إحالة إلى التقاعد',subject:'م / انفكاك',greet:'تحية طيبة ...',issuer:'قسم الموارد البشرية / شعبة التقاعد',close:'للتفضل بالعلم مع التقدير',
+  tpl:'استناداً إلى كتابكم ذي العدد ({رقم_الكتاب}) في ({تاريخ_الكتاب}) صادر من {الجهة}، المتضمن إحالة السيد ({الاسم}) بعنوان ({العنوان}) الدرجة ({الدرجة}) إلى التقاعد {السبب}، انفك يوم ({اليوم}) الموافق ({الموعد}).',
+  show:['title','grade','reason']}
+};
+const REL_ORDER=['r1','r2'];
+const REL_KINDS=['موظف','مدرس','موظف بعقد','مدرس بعقد'];
+const REL_PHS=['الاسم','الصفة','التفاصيل','العنوان','الاختصاص','الدرجة','السبب','رقم_الكتاب','تاريخ_الكتاب','الجهة','اليوم','الموعد','الوقت','الفترة'];
+const REL_PHK={pk:['الصفة'],title:['العنوان','التفاصيل'],spec:['الاختصاص','التفاصيل'],grade:['الدرجة'],reason:['السبب'],time:['الوقت','الفترة'],period:['الفترة']};
+function relFill(t,v){
+ return String(t).split(/(\{[^{}\s]+\})/).map(x=>{const m=x.match(/^\{([^{}\s]+)\}$/);return m&&v[m[1]]!==undefined?v[m[1]]:esc(x)}).join('').replace(/\n/g,'<br>');
+}
+function relVals(rec,D){
+ const bl=w=>'<span class="bl" style="width:'+w+'px"></span>';
+ const val=(x,w,num)=>x?'<b>'+(num?D(esc(x)):esc(x))+'</b>':bl(w);
+ const dt=(x,w)=>x?'<b>'+D(fmtDate(x))+'</b>':bl(w||90);
+ let tm=bl(50),pr='قبل / بعد الظهر';
+ if(rec.time){
+  const a=String(rec.time).split(':').map(Number),h=a[0]||0,m=a[1]||0;
+  tm='<b>'+D((h%12||12)+':'+String(m).padStart(2,'0'))+'</b>';
+  pr='<b>'+(rec.period==='am'?'قبل الظهر':rec.period==='pm'?'بعد الظهر':(h<12?'قبل الظهر':'بعد الظهر'))+'</b>';
+ }else if(rec.period==='am')pr='<b>قبل الظهر</b>';else if(rec.period==='pm')pr='<b>بعد الظهر</b>';
+ const det=(!rec.title&&!rec.spec)?'بالعنوان الوظيفي ('+bl(130)+') / اختصاص ('+bl(110)+')'
+  :[rec.title?'بالعنوان الوظيفي ('+val(rec.title,130)+')':'',rec.spec?'اختصاص ('+val(rec.spec,110)+')':''].filter(Boolean).join(' / ');
+ return {'الاسم':val(rec.name,170),'الصفة':rec.pk?'<b>'+esc(rec.pk)+'</b>':bl(90),'التفاصيل':det,'العنوان':val(rec.title,130),'الاختصاص':val(rec.spec,110),
+  'الدرجة':val(rec.grade,60,true),'السبب':rec.reason?'<b>'+esc(rec.reason)+'</b>':bl(90),'رقم_الكتاب':val(rec.bno,70,true),'تاريخ_الكتاب':dt(rec.bdate),
+  'الجهة':val(rec.issuer,170),'اليوم':rec.rdate?'<b>'+othWeekday(rec.rdate)+'</b>':bl(60),'الموعد':dt(rec.rdate),'الوقت':tm,'الفترة':pr};
+}
+function relPageHTML(rec){
+ const cfg=REL[rec.rtype]||REL.r1,sn=rec.snap||{director:store.settings.director,digits:store.settings.digits},D=s=>dig(s,sn.digits);
+ const M=designMetrics(rec.design,'rel'),v=relVals(rec,D);
+ const toBody=rec.to?'<b>'+esc(rec.to)+'</b>':'<span class="bl" style="width:230px"></span>';
+ const subj=rec.subj||cfg.subject;
+ const extra=String(rec.extra||'').trim()?'<div class="para">'+esc(rec.extra).replace(/\n/g,'<br>')+'</div>':'';
+ return letterHTML({d:rec.design,sec:'rel',M,D,dy:rec.dy,fs:rec.fs||M.fs,no:rec.no,date:rec.date,photo:'',photoOn:false,
+  toHTML:'<span class="hl">إلى /</span> '+toBody,subjectHTML:'<b>'+esc(subj)+'</b>',typeLine:'',
+  greet:esc(rec.greet===undefined?cfg.greet:rec.greet),para:relFill(rec.para||cfg.tpl,v),extra,
+  closing:esc(rec.close===undefined?cfg.close:rec.close),director:sn.director});
+}
+function makeReleaseSection(){
+ const root=$('#tab-rel'),st={editId:null,paras:{}};
+ store.rel=LS.get('inzar.rel',[]);
+ const saveList=()=>LS.set('inzar.rel',store.rel);
+ const q=id=>$('#rel_'+id);
+ root.innerHTML='<div class="grid"><div>'+
+  '<div class="slab"><h2>انفكاك موظف / مدرس</h2><div class="form">'+
+   '<label class="f wide">صيغة الكتاب<select id="rel_type">'+REL_ORDER.map(k=>'<option value="'+k+'">'+REL[k].name+'</option>').join('')+'</select></label>'+
+   '<label class="f wide">الجهة (إلى)<input id="rel_to" list="toList" placeholder="اتركه فارغاً للكتابة اليدوية"></label>'+
+   '<label class="f wide">الموضوع<input id="rel_subj"></label>'+
+   '<div class="f">العدد<input id="rel_no" placeholder="اتركه فارغاً للكتابة اليدوية"></div>'+
+   '<div class="f">التاريخ<input type="date" id="rel_date"><label class="chkrow"><input type="checkbox" id="rel_dateblank"> اتركه فارغاً لأكتبه بخط اليد</label></div>'+
+   '<div class="f">رقم كتابكم (الوارد)<input id="rel_bno"></div>'+
+   '<div class="f">تاريخ كتابكم<input type="date" id="rel_bdate"></div>'+
+   '<label class="f wide">الصادر من<input id="rel_issuer" placeholder="الجهة التي أصدرت الكتاب"></label>'+
+   '<label class="f wide">اسم المنفك<input id="rel_name" placeholder="الاسم الرباعي"></label>'+
+   '<label class="f" id="rel_w_pk">الصفة<select id="rel_pk">'+REL_KINDS.map(k=>'<option>'+k+'</option>').join('')+'</select></label>'+
+   '<label class="f" id="rel_w_title">العنوان الوظيفي<input id="rel_title" placeholder="مثال: معاون مدير / محاسب"></label>'+
+   '<label class="f" id="rel_w_spec">الاختصاص<input id="rel_spec" placeholder="مثال: الرياضيات"></label>'+
+   '<label class="f" id="rel_w_grade">الدرجة<input id="rel_grade" placeholder="مثال: الثالثة"></label>'+
+   '<label class="f" id="rel_w_reason">نوع الإحالة إلى التقاعد<input id="rel_reason" placeholder="حسب الطلب"></label>'+
+   '<label class="f">تاريخ الانفكاك <b class="chip" id="rel_wd"></b><input type="date" id="rel_rdate"></label>'+
+   '<label class="f" id="rel_w_time">الساعة<input type="time" id="rel_time"></label>'+
+   '<label class="f" id="rel_w_period">قبل / بعد الظهر<select id="rel_period"><option value="">تلقائي من الساعة</option><option value="am">قبل الظهر</option><option value="pm">بعد الظهر</option></select></label>'+
+   '<label class="f wide">التحية (اتركها فارغة لحذفها)<input id="rel_greet"></label>'+
+   '<label class="f wide">نص الكتاب (يمكن تعديله كاملاً)<textarea id="rel_para" rows="6" style="line-height:1.7"></textarea></label>'+
+   '<div class="f wide"><span style="font-size:13px;color:var(--mut);font-weight:600">اضغط لإدراج متغير في مكان المؤشر داخل النص:</span><div class="bar" id="rel_chips" style="margin-top:6px">'+REL_PHS.map(p=>'<button class="btn soft sm" type="button" data-ph="'+p+'">'+p.replace(/_/g,' ')+'</button>').join('')+'</div></div>'+
+   '<div class="f wide"><button class="btn soft sm" id="rel_rpara" type="button">استرجاع النص الأصلي</button></div>'+
+   '<label class="f wide">نص إضافي (يُضاف بعد النص، اتركه فارغاً إن لم تحتجه)<textarea id="rel_extra" rows="3" style="line-height:1.7"></textarea></label>'+
+   '<label class="f wide">عبارة الختام<input id="rel_close"></label>'+
+   '<label class="f">تصميم الورقة<select id="rel_design"></select></label>'+
+   '<label class="f">حجم الورقة<select id="rel_size"></select></label>'+
+   '<div class="f wide"><div class="bar"><button class="btn soft sm" id="rel_imp" type="button">استيراد إطار</button><button class="btn soft sm" id="rel_rm" type="button" hidden>إزالة المستورد</button><input type="file" id="rel_file" accept="image/*" hidden></div></div>'+
+   '<label class="f wide">حجم الخط <b class="chip" id="rel_fsv"></b><input type="range" id="rel_fs" min="12" max="22" step="0.5"></label>'+
+   '<label class="f wide">إزاحة النص للأسفل <b class="chip" id="rel_dyv"></b><input type="range" id="rel_dy" min="-20" max="260" step="2"></label>'+
+  '</div></div></div><div class="stagecol"><div class="stage" id="rel_stage"><div class="tilt" id="rel_tilt"></div></div>'+
+  '<div class="stagebar"><span id="rel_sample" hidden>معاينة ببيانات تجريبية — اكتب الاسم لتراه هنا</span></div>'+
+  '<div class="slab"><h2>إنشاء الملف</h2><div class="bar"><button class="btn" id="rel_pdf" type="button">تحميل PDF</button><button class="btn navy" id="rel_print" type="button">طباعة مباشرة</button><button class="btn soft" id="rel_new" type="button">نموذج جديد</button></div><p class="hint">يُحفظ تلقائياً في القائمة أدناه ويمكنك تعديله أو إعادة طباعته في أي وقت.</p></div></div></div>'+
+  '<div class="slab"><h2>المحفوظات <span class="chip" id="rel_count">0</span></h2><div class="bar" style="margin-bottom:12px"><input id="rel_q" placeholder="بحث بالاسم أو الجهة" style="max-width:340px"></div><div class="tblw"><table><thead><tr><th>الصيغة</th><th>الاسم</th><th>تاريخ الانفكاك</th><th>التاريخ</th><th></th></tr></thead><tbody id="rel_body"></tbody></table></div></div>';
+ const stg=makeStage(q('stage'),q('tilt'));
+ const compat=['d6','d2','d3'];
+ const pref=()=>Object.assign({design:'d6',size:'',fs:0,dy:0},store.ltpref.rel||{});
+ const savePref=()=>{store.ltpref.rel={design:q('design').value,size:q('size').value,fs:+q('fs').value,dy:+q('dy').value};LS.set('inzar.ltpref',store.ltpref)};
+ function fillDesigns(sel){
+  const opts=compat.map(k=>[k,LD_NAMES[k]]);if(FRIMG.rel)opts.push(['custom','إطار مستورد']);
+  q('design').innerHTML=opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>').join('');
+  if(!opts.some(o=>o[0]===sel))q('design').value='d6';
+  q('rm').hidden=!FRIMG.rel;
+ }
+ function fillSizes(sel){
+  const land=designMetrics(q('design').value,'rel').o==='l';
+  const opts=land?[['A5','A5 أفقي'],['A4','A4 أفقي'],['A3','A3 أفقي']]:[['A4','A4'],['A3','A3'],['A5','A5']];
+  const cur=opts.some(o=>o[0]===sel)?sel:opts[0][0];
+  q('size').innerHTML=opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>').join('');
+ }
+ function updVis(){
+  const c=REL[q('type').value]||REL.r1,t=q('para').value;
+  Object.keys(REL_PHK).forEach(k=>{q('w_'+k).hidden=!(c.show.includes(k)||REL_PHK[k].some(p=>t.includes('{'+p+'}')))});
+ }
+ function updWd(){q('wd').textContent=q('rdate').value?othWeekday(q('rdate').value):''}
+ function applyType(keep){
+  const t=q('type').value,c=REL[t];
+  if(!keep){
+   q('para').value=st.paras[t]||c.tpl;q('close').value=c.close;q('greet').value=c.greet;q('subj').value=c.subject;
+   const defs=REL_ORDER.map(k=>REL[k].issuer);
+   if(!q('issuer').value||defs.includes(q('issuer').value))q('issuer').value=c.issuer;
+  }
+  updVis();
+ }
+ function read(){
+  const dsg=q('design').value,M=designMetrics(dsg,'rel'),blank=q('dateblank').checked,t=q('type').value;
+  return {kind:'rel',tpl:'rel',id:st.editId||uid(),rtype:t,to:q('to').value.trim(),no:q('no').value.trim(),dateBlank:blank,date:blank?'':q('date').value,
+   bno:q('bno').value.trim(),bdate:q('bdate').value,issuer:q('issuer').value.trim(),name:q('name').value.trim(),pk:q('pk').value,
+   title:q('title').value.trim(),spec:q('spec').value.trim(),grade:q('grade').value.trim(),reason:q('reason').value.trim(),
+   rdate:q('rdate').value,time:q('time').value,period:q('period').value,subj:q('subj').value.trim(),greet:q('greet').value.trim(),
+   para:q('para').value,extra:q('extra').value,close:q('close').value.trim(),
+   design:dsg,size:q('size').value,fs:+q('fs').value||M.fs,dy:+q('dy').value||0,snap:{director:store.settings.director,digits:store.settings.digits},created:Date.now()};
+ }
+ function render(){
+  let rec=read();const sample=!rec.name;
+  if(sample){
+   const sm={name:'حسين علي كاظم',to:'مديرية التربية',bno:'458',bdate:todayISO(),issuer:rec.rtype==='r1'?'مديرية التربية':'',rdate:todayISO(),time:'09:30',title:rec.rtype==='r2'?'معاون مدير':'',spec:rec.rtype==='r1'?'الرياضيات':'',grade:'الثالثة'};
+   Object.keys(sm).forEach(k=>{if(!rec[k])rec[k]=sm[k]});
+  }
+  q('tilt').innerHTML=relPageHTML(rec);q('sample').hidden=!sample;q('fsv').textContent=rec.fs;q('dyv').textContent=rec.dy;
+  stg.fit(pageSpec(rec).h);
+ }
+ let tm;const queue=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
+ root.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='rel_type')applyType(false);
+  if(t.id==='rel_para'){st.paras[q('type').value]=t.value;updVis()}
+  if(t.id==='rel_rdate')updWd();
+  if(t.id==='rel_dateblank')q('date').disabled=t.checked;
+  if(t.id==='rel_design'){const M=designMetrics(t.value,'rel');fillSizes('');q('fs').value=M.fs;q('dy').value=0;savePref()}
+  if(t.id==='rel_size'||t.id==='rel_fs'||t.id==='rel_dy')savePref();
+  if(t.id&&t.id.startsWith('rel_'))queue();
+ });
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ph]');if(!b)return;
+  const ta=q('para'),s=ta.selectionStart==null?ta.value.length:ta.selectionStart,en=ta.selectionEnd==null?s:ta.selectionEnd;
+  ta.setRangeText('{'+b.dataset.ph+'}',s,en,'end');
+  ta.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ q('rpara').onclick=()=>{const t=q('type').value;delete st.paras[t];q('para').value=REL[t].tpl;updVis();queue()};
+ q('imp').onclick=()=>q('file').click();
+ q('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+   const im=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=fr.result};fr.onerror=rej;fr.readAsDataURL(f)});
+   const land=im.width>im.height,c=document.createElement('canvas');c.width=1404;c.height=land?992:1984;
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   const d=c.toDataURL('image/jpeg',.82);
+   if(!LS.set('inzar.frameimg.rel',d))return;
+   FRIMG.rel=d;FRORI.rel=land?'l':'p';LS.set('inzar.frameori.rel',FRORI.rel);applyCustomFrames();
+   fillDesigns('custom');q('design').value='custom';fillSizes('');q('fs').value=designMetrics('custom','rel').fs;q('dy').value=0;savePref();render();toast('تم استيراد الإطار');
+  }catch(err){toast('تعذّر قراءة الصورة')}
+  e.target.value='';
+ });
+ q('rm').onclick=()=>{
+  if(!confirm('إزالة الإطار المستورد؟'))return;
+  FRIMG.rel='';try{localStorage.removeItem('inzar.frameimg.rel')}catch(err){}
+  applyCustomFrames();fillDesigns('d6');fillSizes('');q('fs').value=designMetrics('d6','rel').fs;q('dy').value=0;savePref();render();
+ };
+ function upsert(rec){addTo(rec.to);const i=store.rel.findIndex(a=>a.id===rec.id);if(i>=0)store.rel[i]=rec;else store.rel.push(rec);st.editId=rec.id;saveList();renderList()}
+ async function generate(mode){
+  const rec=read();
+  if(!rec.name){toast('اكتب اسم المنفك أولاً');return}
+  if(mode==='pdf'&&!libsOK()){toast('تعذّر تحميل مكتبات PDF. تأكد من اتصال الإنترنت ثم أعد فتح الصفحة');return}
+  upsert(rec);commitAutoNo('rel_no');
+  if(mode==='print'){doPrint([rec]);return}
+  await exportRecs([rec],'pdf');
+ }
+ q('pdf').onclick=()=>generate('pdf');
+ q('print').onclick=()=>generate('print');
+ function clear(){
+  st.editId=null;
+  ['to','no','bno','name','title','spec','grade','extra'].forEach(id=>q(id).value='');
+  q('bdate').value='';q('rdate').value=todayISO();q('time').value='';q('period').value='';q('pk').selectedIndex=0;q('reason').value='حسب الطلب';
+  q('dateblank').checked=false;q('date').disabled=false;q('date').value=todayISO();
+  q('issuer').value='';applyType(false);updWd();render();
+ }
+ q('new').onclick=clear;
+ function load(r){
+  st.editId=r.id;q('type').value=r.rtype||'r1';applyType(true);
+  q('to').value=r.to||'';q('no').value=r.no||'';q('bno').value=r.bno||'';q('bdate').value=r.bdate||'';q('issuer').value=r.issuer||'';
+  q('name').value=r.name||'';q('pk').value=r.pk||REL_KINDS[0];q('title').value=r.title||'';q('spec').value=r.spec||'';q('grade').value=r.grade||'';q('reason').value=r.reason||'';
+  q('rdate').value=r.rdate||'';q('time').value=r.time||'';q('period').value=r.period||'';
+  q('dateblank').checked=!!r.dateBlank;q('date').disabled=!!r.dateBlank;q('date').value=r.date||todayISO();
+  const c=REL[r.rtype]||REL.r1;
+  q('subj').value=r.subj||c.subject;q('greet').value=r.greet===undefined?c.greet:r.greet;q('para').value=r.para||c.tpl;st.paras[r.rtype||'r1']=q('para').value;
+  q('extra').value=r.extra||'';q('close').value=r.close===undefined?c.close:r.close;
+  fillDesigns(r.design);fillSizes(r.size);q('fs').value=r.fs||designMetrics(r.design,'rel').fs;q('dy').value=r.dy||0;
+  updVis();updWd();render();window.scrollTo(0,0);toast('تم تحميل المحفوظ للتعديل');
+ }
+ function renderList(){
+  const qq=q('q').value.trim();
+  let l=store.rel.slice().sort((a,b)=>(b.created||0)-(a.created||0));
+  if(qq)l=l.filter(r=>[r.name,(REL[r.rtype]||{}).name,r.to,r.issuer].join(' ').includes(qq));
+  q('count').textContent=store.rel.length;
+  q('body').innerHTML=l.length?l.map(r=>'<tr><td>'+esc((REL[r.rtype]||{name:''}).name)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.rdate?fmtDate(r.rdate):'—')+'</td><td>'+esc(r.date?fmtDate(r.date):'—')+'</td><td><button class="btn soft sm" data-pdf="'+r.id+'" type="button">PDF</button> <button class="btn soft sm" data-edit="'+r.id+'" type="button">تعديل</button> <button class="x" style="width:36px" data-rm="'+r.id+'" type="button" aria-label="حذف">×</button></td></tr>').join('')
+   :'<tr><td colspan="5" class="empty">لا توجد محفوظات'+(qq?' تطابق البحث':' بعد.')+'</td></tr>';
+ }
+ q('q').addEventListener('input',renderList);
+ q('body').addEventListener('click',e=>{
+  const g=a=>{const b=e.target.closest('['+a+']');return b&&store.rel.find(r=>r.id===b.getAttribute(a))};
+  let r;
+  if((r=g('data-pdf'))){exportRecs([r],'pdf');return}
+  if((r=g('data-edit'))){load(r);return}
+  if((r=g('data-rm'))){if(confirm('حذف «'+r.name+'» من المحفوظات؟')){store.rel=store.rel.filter(x=>x.id!==r.id);if(st.editId===r.id)st.editId=null;saveList();renderList()}}
+ });
+ const pf=pref();
+ fillDesigns(pf.design);fillSizes(pf.size);q('fs').value=pf.fs||designMetrics(q('design').value,'rel').fs;q('dy').value=pf.dy||0;
+ q('date').value=todayISO();q('rdate').value=todayISO();q('reason').value='حسب الطلب';
+ applyType(false);updWd();renderList();
+ return {open(){stg.fit(pageSpec(read()).h);render();renderList()},load};
+}
+const RELS=makeReleaseSection();
+
+/* ---------- مباشرة موظف / مدرس (mub) ---------- */
+const MUB={
+ m1:{name:'مباشرة',subject:'م / مباشرة {الصفة}',greet:'تحية طيبة ...',issuer:'',close:'للتفضل بالعلم مع التقدير',
+  tpl:'باشر السيد ({الاسم}) بالعنوان الوظيفي ({العنوان}) {اختصاص_إن_وجد} في مدرستنا يوم ({اليوم}) الموافق ({الموعد}) الساعة ({الوقت}) {الفترة}.',
+  show:['pk','title','spec','time','period']}
+};
+const MUB_ORDER=['m1'];
+const MUB_KINDS=['مدرس','موظف','مدرس عقد','موظف عقد'];
+const MUB_PHS=['الاسم','الصفة','العنوان','الاختصاص','اختصاص_إن_وجد','اليوم','الموعد','الوقت','الفترة'];
+const MUB_PHK={pk:['الصفة'],title:['العنوان','التفاصيل'],spec:['الاختصاص','اختصاص_إن_وجد','التفاصيل'],grade:['الدرجة'],reason:['السبب'],time:['الوقت','الفترة'],period:['الفترة'],bno:['رقم_الكتاب'],bdate:['تاريخ_الكتاب'],issuer:['الجهة']};
+function mubFill(t,v){
+ return String(t).split(/(\{[^{}\s]+\})/).map(x=>{const m=x.match(/^\{([^{}\s]+)\}$/);return m&&v[m[1]]!==undefined?v[m[1]]:esc(x)}).join('').replace(/\n/g,'<br>');
+}
+function mubVals(rec,D){
+ const bl=w=>'<span class="bl" style="width:'+w+'px"></span>';
+ const val=(x,w,num)=>x?'<b>'+(num?D(esc(x)):esc(x))+'</b>':bl(w);
+ const dt=(x,w)=>x?'<b>'+D(fmtDate(x))+'</b>':bl(w||90);
+ let tm=bl(50),pr='قبل / بعد الظهر';
+ if(rec.time){
+  const a=String(rec.time).split(':').map(Number),h=a[0]||0,m=a[1]||0;
+  tm='<b>'+D((h%12||12)+':'+String(m).padStart(2,'0'))+'</b>';
+  pr='<b>'+(rec.period==='am'?'قبل الظهر':rec.period==='pm'?'بعد الظهر':(h<12?'قبل الظهر':'بعد الظهر'))+'</b>';
+ }else if(rec.period==='am')pr='<b>قبل الظهر</b>';else if(rec.period==='pm')pr='<b>بعد الظهر</b>';
+ const ttl=rec.title||(/مدرس/.test(rec.pk||'')?'مدرس':'');rec=Object.assign({},rec,{title:ttl});
+ const det=(!rec.title&&!rec.spec)?'بالعنوان الوظيفي ('+bl(130)+') / اختصاص ('+bl(110)+')'
+  :[rec.title?'بالعنوان الوظيفي ('+val(rec.title,130)+')':'',rec.spec?'اختصاص ('+val(rec.spec,110)+')':''].filter(Boolean).join(' / ');
+ return {'الاسم':val(rec.name,170),'اختصاص_إن_وجد':rec.spec?'اختصاص ('+val(rec.spec,110)+')':'','الصفة':rec.pk?'<b>'+esc(rec.pk)+'</b>':bl(90),'التفاصيل':det,'العنوان':val(rec.title,130),'الاختصاص':val(rec.spec,110),
+  'الدرجة':val(rec.grade,60,true),'السبب':rec.reason?'<b>'+esc(rec.reason)+'</b>':bl(90),'رقم_الكتاب':val(rec.bno,70,true),'تاريخ_الكتاب':dt(rec.bdate),
+  'الجهة':val(rec.issuer,170),'اليوم':rec.rdate?'<b>'+othWeekday(rec.rdate)+'</b>':bl(60),'الموعد':dt(rec.rdate),'الوقت':tm,'الفترة':pr};
+}
+function mubPageHTML(rec){
+ const cfg=MUB[rec.rtype]||MUB.m1,sn=rec.snap||{director:store.settings.director,digits:store.settings.digits},D=s=>dig(s,sn.digits);
+ const M=designMetrics(rec.design,'mub'),v=mubVals(rec,D);
+ const toBody=rec.to?'<b>'+esc(rec.to)+'</b>':'<span class="bl" style="width:230px"></span>';
+ const subj=rec.subj||cfg.subject;
+ const extra=String(rec.extra||'').trim()?'<div class="para">'+esc(rec.extra).replace(/\n/g,'<br>')+'</div>':'';
+ return letterHTML({d:rec.design,sec:'mub',M,D,dy:rec.dy,fs:rec.fs||M.fs,no:rec.no,date:rec.date,photo:'',photoOn:false,
+  toHTML:'<span class="hl">إلى /</span> '+toBody,subjectHTML:'<b>'+mubFill(subj,v)+'</b>',typeLine:'',
+  greet:esc(rec.greet===undefined?cfg.greet:rec.greet),para:mubFill(rec.para||cfg.tpl,v),extra,
+  closing:esc(rec.close===undefined?cfg.close:rec.close),director:sn.director});
+}
+function makeMubSection(){
+ const root=$('#tab-mub'),st={editId:null,paras:{}};
+ store.mub=LS.get('inzar.mub',[]);
+ const saveList=()=>LS.set('inzar.mub',store.mub);
+ const q=id=>$('#mub_'+id);
+ root.innerHTML='<div class="grid"><div>'+
+  '<div class="slab"><h2>مباشرة موظف / مدرس</h2><div class="form">'+
+   '<label class="f wide" hidden>صيغة الكتاب<select id="mub_type">'+MUB_ORDER.map(k=>'<option value="'+k+'">'+MUB[k].name+'</option>').join('')+'</select></label>'+
+   '<label class="f wide">الجهة (إلى)<input id="mub_to" list="toList" placeholder="اتركه فارغاً للكتابة اليدوية"></label>'+
+   '<label class="f wide">الموضوع (يقبل المتغيرات مثل {الصفة})<input id="mub_subj"></label>'+
+   '<div class="f">العدد<input id="mub_no" placeholder="اتركه فارغاً للكتابة اليدوية"></div>'+
+   '<div class="f">التاريخ<input type="date" id="mub_date"><label class="chkrow"><input type="checkbox" id="mub_dateblank"> اتركه فارغاً لأكتبه بخط اليد</label></div>'+
+   '<div class="f" id="mub_w_bno">رقم كتابكم (الوارد)<input id="mub_bno"></div>'+
+   '<div class="f" id="mub_w_bdate">تاريخ كتابكم<input type="date" id="mub_bdate"></div>'+
+   '<label class="f wide" id="mub_w_issuer">الصادر من<input id="mub_issuer" placeholder="الجهة التي أصدرت الكتاب"></label>'+
+   '<label class="f wide">اسم المباشر<input id="mub_name" placeholder="الاسم الرباعي"></label>'+
+   '<label class="f" id="mub_w_pk">الصفة<select id="mub_pk">'+MUB_KINDS.map(k=>'<option>'+k+'</option>').join('')+'</select></label>'+
+   '<label class="f" id="mub_w_title">العنوان الوظيفي<input id="mub_title" list="mub_titles" placeholder="مثال: مدرس / كاتب إداري / حارس"><datalist id="mub_titles"><option>مدرس</option><option>كاتب إداري</option><option>موظف خدمات</option><option>حارس</option><option>حرفي</option></datalist></label>'+
+   '<label class="f" id="mub_w_spec">الاختصاص (للمدرس)<input id="mub_spec" placeholder="مثال: الرياضيات"></label>'+
+   '<label class="f" id="mub_w_grade">الدرجة<input id="mub_grade" placeholder="مثال: الثالثة"></label>'+
+   '<label class="f" id="mub_w_reason">نوع الإحالة إلى التقاعد<input id="mub_reason" placeholder="حسب الطلب"></label>'+
+   '<label class="f">تاريخ المباشرة <b class="chip" id="mub_wd"></b><input type="date" id="mub_rdate"></label>'+
+   '<label class="f" id="mub_w_time">الساعة<input type="time" id="mub_time"></label>'+
+   '<label class="f" id="mub_w_period">قبل / بعد الظهر<select id="mub_period"><option value="">تلقائي من الساعة</option><option value="am">قبل الظهر</option><option value="pm">بعد الظهر</option></select></label>'+
+   '<label class="f wide">التحية (اتركها فارغة لحذفها)<input id="mub_greet"></label>'+
+   '<label class="f wide">نص الكتاب (يمكن تعديله كاملاً)<textarea id="mub_para" rows="6" style="line-height:1.7"></textarea></label>'+
+   '<div class="f wide"><span style="font-size:13px;color:var(--mut);font-weight:600">اضغط لإدراج متغير في مكان المؤشر داخل النص:</span><div class="bar" id="mub_chips" style="margin-top:6px">'+MUB_PHS.map(p=>'<button class="btn soft sm" type="button" data-ph="'+p+'">'+p.replace(/_/g,' ')+'</button>').join('')+'</div></div>'+
+   '<div class="f wide"><button class="btn soft sm" id="mub_rpara" type="button">استرجاع النص الأصلي</button></div>'+
+   '<label class="f wide">نص إضافي (يُضاف بعد النص، اتركه فارغاً إن لم تحتجه)<textarea id="mub_extra" rows="3" style="line-height:1.7"></textarea></label>'+
+   '<label class="f wide">عبارة الختام<input id="mub_close"></label>'+
+   '<label class="f">تصميم الورقة<select id="mub_design"></select></label>'+
+   '<label class="f">حجم الورقة<select id="mub_size"></select></label>'+
+   '<div class="f wide"><div class="bar"><button class="btn soft sm" id="mub_imp" type="button">استيراد إطار</button><button class="btn soft sm" id="mub_rm" type="button" hidden>إزالة المستورد</button><input type="file" id="mub_file" accept="image/*" hidden></div></div>'+
+   '<label class="f wide">حجم الخط <b class="chip" id="mub_fsv"></b><input type="range" id="mub_fs" min="12" max="22" step="0.5"></label>'+
+   '<label class="f wide">إزاحة النص للأسفل <b class="chip" id="mub_dyv"></b><input type="range" id="mub_dy" min="-20" max="260" step="2"></label>'+
+  '</div></div></div><div class="stagecol"><div class="stage" id="mub_stage"><div class="tilt" id="mub_tilt"></div></div>'+
+  '<div class="stagebar"><span id="mub_sample" hidden>معاينة ببيانات تجريبية — اكتب الاسم لتراه هنا</span></div>'+
+  '<div class="slab"><h2>إنشاء الملف</h2><div class="bar"><button class="btn" id="mub_pdf" type="button">تحميل PDF</button><button class="btn navy" id="mub_print" type="button">طباعة مباشرة</button><button class="btn soft" id="mub_new" type="button">نموذج جديد</button></div><p class="hint">يُحفظ تلقائياً في القائمة أدناه ويمكنك تعديله أو إعادة طباعته في أي وقت.</p></div></div></div>'+
+  '<div class="slab"><h2>المحفوظات <span class="chip" id="mub_count">0</span></h2><div class="bar" style="margin-bottom:12px"><input id="mub_q" placeholder="بحث بالاسم أو الجهة" style="max-width:340px"></div><div class="tblw"><table><thead><tr><th>الصفة</th><th>الاسم</th><th>تاريخ المباشرة</th><th>التاريخ</th><th></th></tr></thead><tbody id="mub_body"></tbody></table></div></div>';
+ const stg=makeStage(q('stage'),q('tilt'));
+ const compat=['d6','d2','d3'];
+ const pref=()=>Object.assign({design:'d6',size:'',fs:0,dy:0},store.ltpref.mub||{});
+ const savePref=()=>{store.ltpref.mub={design:q('design').value,size:q('size').value,fs:+q('fs').value,dy:+q('dy').value};LS.set('inzar.ltpref',store.ltpref)};
+ function fillDesigns(sel){
+  const opts=compat.map(k=>[k,LD_NAMES[k]]);if(FRIMG.mub)opts.push(['custom','إطار مستورد']);
+  q('design').innerHTML=opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>').join('');
+  if(!opts.some(o=>o[0]===sel))q('design').value='d6';
+  q('rm').hidden=!FRIMG.mub;
+ }
+ function fillSizes(sel){
+  const land=designMetrics(q('design').value,'mub').o==='l';
+  const opts=land?[['A5','A5 أفقي'],['A4','A4 أفقي'],['A3','A3 أفقي']]:[['A4','A4'],['A3','A3'],['A5','A5']];
+  const cur=opts.some(o=>o[0]===sel)?sel:opts[0][0];
+  q('size').innerHTML=opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>').join('');
+ }
+ function updVis(){
+  const c=MUB[q('type').value]||MUB.m1,t=q('para').value;
+  Object.keys(MUB_PHK).forEach(k=>{q('w_'+k).hidden=!(c.show.includes(k)||MUB_PHK[k].some(p=>t.includes('{'+p+'}')))});
+ }
+ function updWd(){q('wd').textContent=q('rdate').value?othWeekday(q('rdate').value):''}
+ function applyType(keep){
+  const t=q('type').value,c=MUB[t];
+  if(!keep){
+   q('para').value=st.paras[t]||c.tpl;q('close').value=c.close;q('greet').value=c.greet;q('subj').value=c.subject;
+   const defs=MUB_ORDER.map(k=>MUB[k].issuer);
+   if(!q('issuer').value||defs.includes(q('issuer').value))q('issuer').value=c.issuer;
+  }
+  updVis();
+ }
+ function read(){
+  const dsg=q('design').value,M=designMetrics(dsg,'mub'),blank=q('dateblank').checked,t=q('type').value;
+  return {kind:'mub',tpl:'mub',id:st.editId||uid(),rtype:t,to:q('to').value.trim(),no:q('no').value.trim(),dateBlank:blank,date:blank?'':q('date').value,
+   bno:q('bno').value.trim(),bdate:q('bdate').value,issuer:q('issuer').value.trim(),name:q('name').value.trim(),pk:q('pk').value,
+   title:q('title').value.trim(),spec:q('spec').value.trim(),grade:q('grade').value.trim(),reason:q('reason').value.trim(),
+   rdate:q('rdate').value,time:q('time').value,period:q('period').value,subj:q('subj').value.trim(),greet:q('greet').value.trim(),
+   para:q('para').value,extra:q('extra').value,close:q('close').value.trim(),
+   design:dsg,size:q('size').value,fs:+q('fs').value||M.fs,dy:+q('dy').value||0,snap:{director:store.settings.director,digits:store.settings.digits},created:Date.now()};
+ }
+ function render(){
+  let rec=read();const sample=!rec.name;
+  if(sample){
+   const sm={name:'حسين علي كاظم',to:'مديرية التربية',bno:'458',bdate:todayISO(),rdate:todayISO(),time:'09:30',spec:'الرياضيات',grade:'الثالثة'};
+   Object.keys(sm).forEach(k=>{if(!rec[k])rec[k]=sm[k]});
+  }
+  q('tilt').innerHTML=mubPageHTML(rec);q('sample').hidden=!sample;q('fsv').textContent=rec.fs;q('dyv').textContent=rec.dy;
+  stg.fit(pageSpec(rec).h);
+ }
+ let tm;const queue=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
+ root.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='mub_type')applyType(false);
+  if(t.id==='mub_para'){st.paras[q('type').value]=t.value;updVis()}
+  if(t.id==='mub_rdate')updWd();
+  if(t.id==='mub_dateblank')q('date').disabled=t.checked;
+  if(t.id==='mub_design'){const M=designMetrics(t.value,'mub');fillSizes('');q('fs').value=M.fs;q('dy').value=0;savePref()}
+  if(t.id==='mub_size'||t.id==='mub_fs'||t.id==='mub_dy')savePref();
+  if(t.id&&t.id.startsWith('mub_'))queue();
+ });
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ph]');if(!b)return;
+  const ta=q('para'),s=ta.selectionStart==null?ta.value.length:ta.selectionStart,en=ta.selectionEnd==null?s:ta.selectionEnd;
+  ta.setRangeText('{'+b.dataset.ph+'}',s,en,'end');
+  ta.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ q('rpara').onclick=()=>{const t=q('type').value;delete st.paras[t];q('para').value=MUB[t].tpl;updVis();queue()};
+ q('imp').onclick=()=>q('file').click();
+ q('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+   const im=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=fr.result};fr.onerror=rej;fr.readAsDataURL(f)});
+   const land=im.width>im.height,c=document.createElement('canvas');c.width=1404;c.height=land?992:1984;
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   const d=c.toDataURL('image/jpeg',.82);
+   if(!LS.set('inzar.frameimg.mub',d))return;
+   FRIMG.mub=d;FRORI.mub=land?'l':'p';LS.set('inzar.frameori.mub',FRORI.mub);applyCustomFrames();
+   fillDesigns('custom');q('design').value='custom';fillSizes('');q('fs').value=designMetrics('custom','mub').fs;q('dy').value=0;savePref();render();toast('تم استيراد الإطار');
+  }catch(err){toast('تعذّر قراءة الصورة')}
+  e.target.value='';
+ });
+ q('rm').onclick=()=>{
+  if(!confirm('إزالة الإطار المستورد؟'))return;
+  FRIMG.mub='';try{localStorage.removeItem('inzar.frameimg.mub')}catch(err){}
+  applyCustomFrames();fillDesigns('d6');fillSizes('');q('fs').value=designMetrics('d6','mub').fs;q('dy').value=0;savePref();render();
+ };
+ function upsert(rec){addTo(rec.to);const i=store.mub.findIndex(a=>a.id===rec.id);if(i>=0)store.mub[i]=rec;else store.mub.push(rec);st.editId=rec.id;saveList();renderList()}
+ async function generate(mode){
+  const rec=read();
+  if(!rec.name){toast('اكتب اسم المباشر أولاً');return}
+  if(mode==='pdf'&&!libsOK()){toast('تعذّر تحميل مكتبات PDF. تأكد من اتصال الإنترنت ثم أعد فتح الصفحة');return}
+  upsert(rec);commitAutoNo('mub_no');
+  if(mode==='print'){doPrint([rec]);return}
+  await exportRecs([rec],'pdf');
+ }
+ q('pdf').onclick=()=>generate('pdf');
+ q('print').onclick=()=>generate('print');
+ function clear(){
+  st.editId=null;
+  ['to','no','bno','name','title','spec','grade','extra'].forEach(id=>q(id).value='');
+  q('bdate').value='';q('rdate').value=todayISO();q('time').value='';q('period').value='';q('pk').selectedIndex=0;q('reason').value='حسب الطلب';
+  q('dateblank').checked=false;q('date').disabled=false;q('date').value=todayISO();
+  q('issuer').value='';applyType(false);updWd();render();
+ }
+ q('new').onclick=clear;
+ function load(r){
+  st.editId=r.id;q('type').value=r.rtype||'m1';applyType(true);
+  q('to').value=r.to||'';q('no').value=r.no||'';q('bno').value=r.bno||'';q('bdate').value=r.bdate||'';q('issuer').value=r.issuer||'';
+  q('name').value=r.name||'';q('pk').value=r.pk||MUB_KINDS[0];q('title').value=r.title||'';q('spec').value=r.spec||'';q('grade').value=r.grade||'';q('reason').value=r.reason||'';
+  q('rdate').value=r.rdate||'';q('time').value=r.time||'';q('period').value=r.period||'';
+  q('dateblank').checked=!!r.dateBlank;q('date').disabled=!!r.dateBlank;q('date').value=r.date||todayISO();
+  const c=MUB[r.rtype]||MUB.m1;
+  q('subj').value=r.subj||c.subject;q('greet').value=r.greet===undefined?c.greet:r.greet;q('para').value=r.para||c.tpl;st.paras[r.rtype||'m1']=q('para').value;
+  q('extra').value=r.extra||'';q('close').value=r.close===undefined?c.close:r.close;
+  fillDesigns(r.design);fillSizes(r.size);q('fs').value=r.fs||designMetrics(r.design,'mub').fs;q('dy').value=r.dy||0;
+  updVis();updWd();render();window.scrollTo(0,0);toast('تم تحميل المحفوظ للتعديل');
+ }
+ function renderList(){
+  const qq=q('q').value.trim();
+  let l=store.mub.slice().sort((a,b)=>(b.created||0)-(a.created||0));
+  if(qq)l=l.filter(r=>[r.name,r.pk,r.title,r.to].join(' ').includes(qq));
+  q('count').textContent=store.mub.length;
+  q('body').innerHTML=l.length?l.map(r=>'<tr><td>'+esc(r.pk||'')+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.rdate?fmtDate(r.rdate):'—')+'</td><td>'+esc(r.date?fmtDate(r.date):'—')+'</td><td><button class="btn soft sm" data-pdf="'+r.id+'" type="button">PDF</button> <button class="btn soft sm" data-edit="'+r.id+'" type="button">تعديل</button> <button class="x" style="width:36px" data-rm="'+r.id+'" type="button" aria-label="حذف">×</button></td></tr>').join('')
+   :'<tr><td colspan="5" class="empty">لا توجد محفوظات'+(qq?' تطابق البحث':' بعد.')+'</td></tr>';
+ }
+ q('q').addEventListener('input',renderList);
+ q('body').addEventListener('click',e=>{
+  const g=a=>{const b=e.target.closest('['+a+']');return b&&store.mub.find(r=>r.id===b.getAttribute(a))};
+  let r;
+  if((r=g('data-pdf'))){exportRecs([r],'pdf');return}
+  if((r=g('data-edit'))){load(r);return}
+  if((r=g('data-rm'))){if(confirm('حذف «'+r.name+'» من المحفوظات؟')){store.mub=store.mub.filter(x=>x.id!==r.id);if(st.editId===r.id)st.editId=null;saveList();renderList()}}
+ });
+ const pf=pref();
+ fillDesigns(pf.design);fillSizes(pf.size);q('fs').value=pf.fs||designMetrics(q('design').value,'mub').fs;q('dy').value=pf.dy||0;
+ q('date').value=todayISO();q('rdate').value=todayISO();q('reason').value='حسب الطلب';
+ applyType(false);updWd();renderList();
+ return {open(){stg.fit(pageSpec(read()).h);render();renderList()},load};
+}
+const MUBS=makeMubSection();
+
+/* ---------- كتابة كتاب يدوي (man) — مكتبة قوالب من كل الأقسام ---------- */
+const MAN_F=[
+ ['name','اسم الشخص','text','الاسم الرباعي',['الاسم']],
+ ['pk','الصفة','kind','مثال: مدرس / موظف بعقد',['الصفة']],
+ ['grade','الصف','text','مثال: الخامس العلمي',['الصف']],
+ ['year','العام الدراسي','year','',['العام']],
+ ['title','العنوان الوظيفي','text','مثال: كاتب إداري / حارس',['العنوان','التفاصيل']],
+ ['spec','الاختصاص','text','مثال: الرياضيات',['الاختصاص','اختصاص_إن_وجد','التفاصيل']],
+ ['grd','الدرجة الوظيفية','text','مثال: الثالثة',['الدرجة']],
+ ['reason','نوع الإحالة / السبب','text','حسب الطلب',['السبب']],
+ ['detail','التفصيل (سبب / جهة / اختصاص ...)','text','',['التفصيل']],
+ ['dob','تاريخ الميلاد','date','',['تاريخ_الميلاد']],
+ ['exam','الرقم الامتحاني','text','',['الرقم_الامتحاني']],
+ ['res','النتيجة','text','مثال: النجاح',['النتيجة']],
+ ['round','الدور','text','مثال: الأول',['الدور']],
+ ['issuer','الصادر من (الجهة)','text','',['الجهة']],
+ ['bno','رقم كتابكم الوارد','text','',['رقم_الكتاب']],
+ ['bdate','تاريخ كتابكم الوارد','date','',['تاريخ_الكتاب']],
+ ['rdate','التاريخ المقصود (اليوم والموعد)','date','',['الموعد','اليوم']],
+ ['time','الساعة','time','',['الوقت','الوقت_كامل','الفترة']],
+ ['period','قبل / بعد الظهر','period','',['الفترة']]
+];
+const MAN_PHS=['الاسم','الصفة','الصف','العام','العنوان','الاختصاص','اختصاص_إن_وجد','التفاصيل','الدرجة','السبب','التفصيل','تاريخ_الميلاد','الرقم_الامتحاني','النتيجة','الدور','الجهة','رقم_الكتاب','تاريخ_الكتاب','اليوم','الموعد','الوقت','الفترة'];
+const MAN_LIB=(()=>{
+ const L={};
+ const add=(k,g,o)=>{L[k]=Object.assign({g,subject:'',to:'',greet:'تحية طيبة ...',close:'للتفضل بالعلم مع التقدير',tpl:'',issuer:'',defs:{}},o)};
+ add('free','كتاب حر',{name:'كتاب فارغ (أكتب نصه بنفسي)',subject:'م / ',close:'مع التقدير'});
+ add('stu','تأييدات الطلبة',{name:'تأييد استمرارية طالب',subject:LCFG.stu.subject,tpl:PARA.stu,close:'للتفضل بالعلم والاطلاع مع التقدير'});
+ add('med','تأييدات الطلبة',{name:'تأييد فحص طبي',subject:LCFG.med.subject,tpl:PARA.med,close:'للتفضل بالاطلاع وإجراء ما يلزم مع التقدير',defs:{res:'النجاح',round:'الأول'}});
+ add('sit','تأييدات الطلبة',{name:'واقع حال (نص بدون جدول)',subject:LCFG.sit.subject,tpl:'نرفق إليكم واقع حال الطالب ({الاسم}) المولود بتاريخ ({تاريخ_الميلاد}) في الصف ({الصف}) للعام الدراسي ({العام})، وبناءً على طلبه زُوِّد بهذا الكتاب.',close:'للتفضل بالعلم والاطلاع ... مع التقدير.'});
+ add('grad','تأييدات الطلبة',{name:'تأييد تخرج (نص بدون جدول)',subject:'م / تأييد تخرج',tpl:'نؤيد لكم بأن الطالب ({الاسم}) المولود بتاريخ ({تاريخ_الميلاد})، أحد طلاب مدرستنا في الصف ({الصف}) للعام الدراسي ({العام})، دخل الامتحان الوزاري ورقمه الامتحاني ({الرقم_الامتحاني})، وكانت نتيجته ({النتيجة}) في الدور ({الدور})، وبناءً على طلبه زُوِّد بهذا التأييد.',defs:{res:'النجاح',round:'الأول'}});
+ OTH_ORDER.forEach(k=>{const c=OTH[k],fx=s=>String(s||'').replace(/\(\{الوقت\}\)/g,'({الوقت_كامل})').replace(c.student===false?/\{الصف\}/g:/$^/,'{الصفة}');
+  add('o_'+k,'كتب أخرى',{name:c.name,subject:c.subject,to:fx(c.to),tpl:fx(c.tpl),close:c.close})});
+ add('cont','استمرارية مدرس / موظف',{name:'تأييد استمرارية مدرس / موظف',subject:'م / تأييد استمرارية ({الصفة})',tpl:'نؤيد لكم بأن السيد ({الاسم}) {الصفة} {التفاصيل} في مدرستنا للعام الدراسي ({العام}) ومستمر بالدوام لحد تاريخه، وبناءً على طلبه زُوِّد بهذا التأييد.',close:'للتفضل بالعلم والاطلاع مع التقدير'});
+ REL_ORDER.forEach(k=>add('r_'+k,'انفكاك ومباشرة',{name:REL[k].name,subject:REL[k].subject,greet:REL[k].greet,tpl:REL[k].tpl,close:REL[k].close,issuer:REL[k].issuer,defs:k==='r2'?{reason:'حسب الطلب'}:{}}));
+ MUB_ORDER.forEach(k=>add('m_'+k,'انفكاك ومباشرة',{name:MUB[k].name,subject:MUB[k].subject,greet:MUB[k].greet,tpl:MUB[k].tpl,close:MUB[k].close}));
+ return L;
+})();
+function manVals(rec,D){
+ const bl=w=>'<span class="bl" style="width:'+w+'px"></span>';
+ const val=(x,w,num)=>x?'<b>'+(num?D(esc(x)):esc(x))+'</b>':bl(w);
+ const dt=(x,w)=>x?'<b>'+D(fmtDate(x))+'</b>':bl(w||90);
+ let tm=bl(50),pr='قبل / بعد الظهر',full=bl(70);
+ if(rec.time){
+  const a=String(rec.time).split(':').map(Number),h=a[0]||0,m=a[1]||0,n=D((h%12||12)+':'+String(m).padStart(2,'0'));
+  tm='<b>'+n+'</b>';pr='<b>'+(rec.period==='am'?'قبل الظهر':rec.period==='pm'?'بعد الظهر':(h<12?'قبل الظهر':'بعد الظهر'))+'</b>';
+  full='<b>'+othTime(rec.time,D)+'</b>';
+ }else if(rec.period==='am')pr='<b>قبل الظهر</b>';else if(rec.period==='pm')pr='<b>بعد الظهر</b>';
+ const det=(!rec.title&&!rec.spec)?'بالعنوان الوظيفي ('+bl(130)+') / اختصاص ('+bl(110)+')'
+  :[rec.title?'بالعنوان الوظيفي ('+val(rec.title,130)+')':'',rec.spec?'اختصاص ('+val(rec.spec,110)+')':''].filter(Boolean).join(' / ');
+ return {'الاسم':val(rec.name,170),'الصفة':val(rec.pk,90),'الصف':val(rec.grade,90),'العام':val(rec.year,90,true),'العنوان':val(rec.title,130),'الاختصاص':val(rec.spec,110),
+  'اختصاص_إن_وجد':rec.spec?'اختصاص ('+val(rec.spec,110)+')':'','التفاصيل':det,'الدرجة':val(rec.grd,60,true),'السبب':rec.reason?'<b>'+esc(rec.reason)+'</b>':bl(90),
+  'التفصيل':val(rec.detail,150),'تاريخ_الميلاد':dt(rec.dob),'الرقم_الامتحاني':val(rec.exam,90,true),'النتيجة':val(rec.res,60),'الدور':val(rec.round,60),
+  'الجهة':val(rec.issuer,170),'رقم_الكتاب':val(rec.bno,70,true),'تاريخ_الكتاب':dt(rec.bdate),'اليوم':rec.rdate?'<b>'+othWeekday(rec.rdate)+'</b>':bl(60),
+  'الموعد':dt(rec.rdate),'الوقت':tm,'الوقت_كامل':full,'الفترة':pr};
+}
+function manPageHTML(rec){
+ const sn=rec.snap||{director:store.settings.director,digits:store.settings.digits},D=s=>dig(s,sn.digits);
+ const M=designMetrics(rec.design,'man'),v=manVals(rec,D),hasB=s=>/\{[^{}\s]+\}/.test(s);
+ const toBody=rec.to?(hasB(rec.to)?relFill(rec.to,v):'<b>'+esc(rec.to)+'</b>'):'<span class="bl" style="width:230px"></span>';
+ const extra=String(rec.extra||'').trim()?'<div class="para">'+esc(rec.extra).replace(/\n/g,'<br>')+'</div>':'';
+ return letterHTML({d:rec.design,sec:'man',M,D,dy:rec.dy,fs:rec.fs||M.fs,no:rec.no,date:rec.date,photo:'',photoOn:false,
+  toHTML:'<span class="hl">إلى /</span> '+toBody,subjectHTML:rec.subj?'<b>'+relFill(rec.subj,v)+'</b>':'',typeLine:'',
+  greet:esc(rec.greet||''),para:relFill(rec.para||'',v),extra,closing:esc(rec.close||''),director:sn.director});
+}
+function makeManualSection(){
+ const root=$('#tab-man'),st={editId:null,paras:{}};
+ store.man=LS.get('inzar.man',[]);
+ const saveList=()=>LS.set('inzar.man',store.man);
+ const q=id=>$('#man_'+id);
+ const groups=[];Object.keys(MAN_LIB).forEach(k=>{const g=MAN_LIB[k].g;let o=groups.find(x=>x[0]===g);if(!o)groups.push(o=[g,[]]);o[1].push(k)});
+ const fld=f=>{
+  const id='man_'+f[0],ph=f[3]?' placeholder="'+f[3]+'"':'';
+  let inp;
+  if(f[2]==='year')inp='<select id="'+id+'">'+yearOpts(curAcad(),1990,curAcad()+' - '+(curAcad()+1))+'</select>';
+  else if(f[2]==='kind')inp='<input id="'+id+'" list="man_kinds"'+ph+'>';
+  else if(f[2]==='period')inp='<select id="'+id+'"><option value="">تلقائي من الساعة</option><option value="am">قبل الظهر</option><option value="pm">بعد الظهر</option></select>';
+  else inp='<input id="'+id+'" type="'+(f[2]==='date'||f[2]==='time'?f[2]:'text')+'"'+ph+'>';
+  return '<label class="f" id="man_w_'+f[0]+'" hidden>'+f[1]+inp+'</label>';
+ };
+ root.innerHTML='<div class="grid"><div>'+
+  '<div class="slab"><h2>كتابة كتاب يدوي</h2><div class="form">'+
+   '<label class="f wide">ابدأ من قالب جاهز (من كل الأقسام) أو اكتب بحرية<select id="man_type">'+groups.map(g=>'<optgroup label="'+g[0]+'">'+g[1].map(k=>'<option value="'+k+'">'+MAN_LIB[k].name+'</option>').join('')+'</optgroup>').join('')+'</select></label>'+
+   '<label class="f wide">الجهة (إلى)<input id="man_to" list="toList" placeholder="اتركه فارغاً للكتابة اليدوية"></label>'+
+   '<label class="f wide">الموضوع<input id="man_subj"></label>'+
+   '<div class="f">العدد<input id="man_no" placeholder="اتركه فارغاً للكتابة اليدوية"></div>'+
+   '<div class="f">التاريخ<input type="date" id="man_date"><label class="chkrow"><input type="checkbox" id="man_dateblank"> اتركه فارغاً لأكتبه بخط اليد</label></div>'+
+   '<div class="f wide" id="man_dh" hidden><b style="color:var(--navy,#14284f)">بيانات الكتاب</b><span class="hint" style="display:block;margin:2px 0 0">تظهر هنا الحقول التي يستعملها النص فقط، والفارغ منها يبقى سطراً منقطاً لتكتبه بخط اليد.</span></div>'+
+   MAN_F.map(fld).join('')+
+   '<datalist id="man_kinds"><option>موظف</option><option>مدرس</option><option>موظف بعقد</option><option>مدرس بعقد</option><option>مدرس عقد</option><option>موظف عقد</option></datalist>'+
+   '<label class="f wide">التحية (اتركها فارغة لحذفها)<input id="man_greet"></label>'+
+   '<label class="f wide">نص الكتاب (اكتب فيه ما تشاء، والسطر الجديد يصبح فقرة)<textarea id="man_para" rows="7" style="line-height:1.7"></textarea></label>'+
+   '<details class="f wide"><summary style="cursor:pointer;font-weight:700">إدراج متغيّرات في النص (اختياري)</summary><div class="bar" id="man_chips" style="margin-top:8px">'+MAN_PHS.map(p=>'<button class="btn soft sm" type="button" data-ph="'+p+'">'+p.replace(/_/g,' ')+'</button>').join('')+'</div></details>'+
+   '<div class="f wide"><button class="btn soft sm" id="man_rpara" type="button">استرجاع نص القالب الأصلي</button></div>'+
+   '<label class="f wide">نص إضافي (يُضاف بعد النص، اتركه فارغاً إن لم تحتجه)<textarea id="man_extra" rows="3" style="line-height:1.7"></textarea></label>'+
+   '<label class="f wide">عبارة الختام<input id="man_close"></label>'+
+   '<label class="f">تصميم الورقة<select id="man_design"></select></label>'+
+   '<label class="f">حجم الورقة<select id="man_size"></select></label>'+
+   '<div class="f wide"><div class="bar"><button class="btn soft sm" id="man_imp" type="button">استيراد إطار</button><button class="btn soft sm" id="man_rm" type="button" hidden>إزالة المستورد</button><input type="file" id="man_file" accept="image/*" hidden></div></div>'+
+   '<label class="f wide">حجم الخط <b class="chip" id="man_fsv"></b><input type="range" id="man_fs" min="12" max="22" step="0.5"></label>'+
+   '<label class="f wide">إزاحة النص للأسفل <b class="chip" id="man_dyv"></b><input type="range" id="man_dy" min="-20" max="260" step="2"></label>'+
+  '</div></div></div><div class="stagecol"><div class="stage" id="man_stage"><div class="tilt" id="man_tilt"></div></div>'+
+  '<div class="stagebar"><span id="man_sample" hidden>معاينة ببيانات تجريبية — اكتب الاسم لتراه هنا</span></div>'+
+  '<div class="slab"><h2>إنشاء الملف</h2><div class="bar"><button class="btn" id="man_pdf" type="button">تحميل PDF</button><button class="btn navy" id="man_print" type="button">طباعة مباشرة</button><button class="btn soft" id="man_new" type="button">كتاب جديد</button></div><p class="hint">يُحفظ تلقائياً في القائمة أدناه ويمكنك تعديله أو إعادة طباعته في أي وقت.</p></div></div></div>'+
+  '<div class="slab"><h2>المحفوظات <span class="chip" id="man_count">0</span></h2><div class="bar" style="margin-bottom:12px"><input id="man_q" placeholder="بحث بالاسم أو الموضوع" style="max-width:340px"></div><div class="tblw"><table><thead><tr><th>القالب</th><th>الاسم</th><th>الموضوع</th><th>التاريخ</th><th></th></tr></thead><tbody id="man_body"></tbody></table></div></div>';
+ const stg=makeStage(q('stage'),q('tilt'));
+ const compat=['d6','d2','d3'];
+ const pref=()=>Object.assign({design:'d6',size:'',fs:0,dy:0},store.ltpref.man||{});
+ const savePref=()=>{store.ltpref.man={design:q('design').value,size:q('size').value,fs:+q('fs').value,dy:+q('dy').value};LS.set('inzar.ltpref',store.ltpref)};
+ function fillDesigns(sel){
+  const opts=compat.map(k=>[k,LD_NAMES[k]]);if(FRIMG.man)opts.push(['custom','إطار مستورد']);
+  q('design').innerHTML=opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>').join('');
+  if(!opts.some(o=>o[0]===sel))q('design').value='d6';
+  q('rm').hidden=!FRIMG.man;
+ }
+ function fillSizes(sel){
+  const land=designMetrics(q('design').value,'man').o==='l';
+  const opts=land?[['A5','A5 أفقي'],['A4','A4 أفقي'],['A3','A3 أفقي']]:[['A4','A4'],['A3','A3'],['A5','A5']];
+  const cur=opts.some(o=>o[0]===sel)?sel:opts[0][0];
+  q('size').innerHTML=opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>').join('');
+ }
+ function updVis(){
+  const t=[q('para').value,q('subj').value,q('to').value,q('extra').value,q('greet').value,q('close').value].join('\n');
+  let any=false;
+  MAN_F.forEach(f=>{const on=f[4].some(p=>t.includes('{'+p+'}'));q('w_'+f[0]).hidden=!on;if(on)any=true});
+  q('dh').hidden=!any;
+ }
+ function applyType(keep){
+  const t=q('type').value,c=MAN_LIB[t];
+  if(!keep){
+   q('para').value=st.paras[t]!==undefined?st.paras[t]:c.tpl;q('subj').value=c.subject;q('greet').value=c.greet;q('close').value=c.close;
+   const toDefs=Object.values(MAN_LIB).map(x=>x.to).filter(Boolean);
+   if(c.to||toDefs.includes(q('to').value))q('to').value=c.to;
+   const isDefs=Object.values(MAN_LIB).map(x=>x.issuer).filter(Boolean);
+   if(c.issuer&&(!q('issuer').value||isDefs.includes(q('issuer').value)))q('issuer').value=c.issuer;
+   else if(!c.issuer&&isDefs.includes(q('issuer').value))q('issuer').value='';
+   Object.keys(c.defs||{}).forEach(k=>{if(!q(k).value)q(k).value=c.defs[k]});
+  }
+  updVis();
+ }
+ function read(){
+  const dsg=q('design').value,M=designMetrics(dsg,'man'),blank=q('dateblank').checked;
+  const rec={kind:'man',tpl:'man',id:st.editId||uid(),mtype:q('type').value,to:q('to').value.trim(),no:q('no').value.trim(),dateBlank:blank,date:blank?'':q('date').value,
+   subj:q('subj').value.trim(),greet:q('greet').value.trim(),para:q('para').value,extra:q('extra').value,close:q('close').value.trim(),
+   design:dsg,size:q('size').value,fs:+q('fs').value||M.fs,dy:+q('dy').value||0,snap:{director:store.settings.director,digits:store.settings.digits},created:Date.now()};
+  MAN_F.forEach(f=>{rec[f[0]]=q(f[0]).value.trim()});
+  return rec;
+ }
+ function render(){
+  const rec=read(),all=[rec.para,rec.subj,rec.to].join(' '),sample=!rec.name&&all.includes('{الاسم}');
+  if(sample){
+   const sm={name:'حسين علي كاظم',pk:'مدرس',grade:'الخامس العلمي',title:'كاتب إداري',spec:'الرياضيات',grd:'الثالثة',detail:'كثرة الغياب',dob:'2008-03-15',exam:'2603456',issuer:'مديرية التربية',bno:'458',bdate:todayISO(),rdate:todayISO(),time:'09:30',res:'النجاح',round:'الأول'};
+   Object.keys(sm).forEach(k=>{if(!rec[k])rec[k]=sm[k]});
+  }
+  q('tilt').innerHTML=manPageHTML(rec);q('sample').hidden=!sample;q('fsv').textContent=rec.fs;q('dyv').textContent=rec.dy;
+  stg.fit(pageSpec(rec).h);
+ }
+ let tm;const queue=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
+ root.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='man_type')applyType(false);
+  if(t.id==='man_para')st.paras[q('type').value]=t.value;
+  if(['man_para','man_subj','man_to','man_extra','man_greet','man_close'].includes(t.id))updVis();
+  if(t.id==='man_dateblank')q('date').disabled=t.checked;
+  if(t.id==='man_design'){const M=designMetrics(t.value,'man');fillSizes('');q('fs').value=M.fs;q('dy').value=0;savePref()}
+  if(t.id==='man_size'||t.id==='man_fs'||t.id==='man_dy')savePref();
+  if(t.id&&t.id.startsWith('man_'))queue();
+ });
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ph]');if(!b)return;
+  const ta=q('para'),s=ta.selectionStart==null?ta.value.length:ta.selectionStart,en=ta.selectionEnd==null?s:ta.selectionEnd;
+  ta.setRangeText('{'+b.dataset.ph+'}',s,en,'end');
+  ta.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ q('rpara').onclick=()=>{const t=q('type').value;delete st.paras[t];q('para').value=MAN_LIB[t].tpl;updVis();queue()};
+ q('imp').onclick=()=>q('file').click();
+ q('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+   const im=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=fr.result};fr.onerror=rej;fr.readAsDataURL(f)});
+   const land=im.width>im.height,c=document.createElement('canvas');c.width=1404;c.height=land?992:1984;
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   const d=c.toDataURL('image/jpeg',.82);
+   if(!LS.set('inzar.frameimg.man',d))return;
+   FRIMG.man=d;FRORI.man=land?'l':'p';LS.set('inzar.frameori.man',FRORI.man);applyCustomFrames();
+   fillDesigns('custom');q('design').value='custom';fillSizes('');q('fs').value=designMetrics('custom','man').fs;q('dy').value=0;savePref();render();toast('تم استيراد الإطار');
+  }catch(err){toast('تعذّر قراءة الصورة')}
+  e.target.value='';
+ });
+ q('rm').onclick=()=>{
+  if(!confirm('إزالة الإطار المستورد؟'))return;
+  FRIMG.man='';try{localStorage.removeItem('inzar.frameimg.man')}catch(err){}
+  applyCustomFrames();fillDesigns('d6');fillSizes('');q('fs').value=designMetrics('d6','man').fs;q('dy').value=0;savePref();render();
+ };
+ function upsert(rec){if(rec.to&&!/\{[^{}\s]+\}/.test(rec.to))addTo(rec.to);const i=store.man.findIndex(a=>a.id===rec.id);if(i>=0)store.man[i]=rec;else store.man.push(rec);st.editId=rec.id;saveList();renderList()}
+ async function generate(mode){
+  const rec=read();
+  if(!rec.para.trim()&&!rec.extra.trim()){toast('اكتب نص الكتاب أولاً');return}
+  if(mode==='pdf'&&!libsOK()){toast('تعذّر تحميل مكتبات PDF. تأكد من اتصال الإنترنت ثم أعد فتح الصفحة');return}
+  upsert(rec);commitAutoNo('man_no');
+  if(mode==='print'){doPrint([rec]);return}
+  await exportRecs([rec],'pdf');
+ }
+ q('pdf').onclick=()=>generate('pdf');
+ q('print').onclick=()=>generate('print');
+ function clear(){
+  st.editId=null;st.paras={};
+  MAN_F.forEach(f=>{if(f[0]!=='year'&&f[0]!=='period')q(f[0]).value=''});q('period').value='';q('year').selectedIndex=0;
+  q('to').value='';q('no').value='';q('extra').value='';q('dateblank').checked=false;q('date').disabled=false;q('date').value=todayISO();q('rdate').value=todayISO();
+  applyType(false);render();
+ }
+ q('new').onclick=clear;
+ function load(r){
+  st.editId=r.id;q('type').value=MAN_LIB[r.mtype]?r.mtype:'free';applyType(true);
+  q('to').value=r.to||'';q('no').value=r.no||'';q('dateblank').checked=!!r.dateBlank;q('date').disabled=!!r.dateBlank;q('date').value=r.date||todayISO();
+  MAN_F.forEach(f=>{const el=q(f[0]),v=r[f[0]];if(f[0]==='year'){if(v&&[...el.options].some(o=>o.value===v))el.value=v}else el.value=v||''});
+  q('subj').value=r.subj||'';q('greet').value=r.greet||'';q('para').value=r.para||'';st.paras[q('type').value]=q('para').value;
+  q('extra').value=r.extra||'';q('close').value=r.close||'';
+  fillDesigns(r.design);fillSizes(r.size);q('fs').value=r.fs||designMetrics(r.design,'man').fs;q('dy').value=r.dy||0;
+  updVis();render();window.scrollTo(0,0);toast('تم تحميل المحفوظ للتعديل');
+ }
+ function renderList(){
+  const qq=q('q').value.trim();
+  let l=store.man.slice().sort((a,b)=>(b.created||0)-(a.created||0));
+  if(qq)l=l.filter(r=>[r.name,r.subj,r.to,(MAN_LIB[r.mtype]||{}).name].join(' ').includes(qq));
+  q('count').textContent=store.man.length;
+  q('body').innerHTML=l.length?l.map(r=>'<tr><td>'+esc((MAN_LIB[r.mtype]||{name:''}).name)+'</td><td>'+esc(r.name||'—')+'</td><td>'+esc(String(r.subj||'').replace(/\{[^{}\s]+\}/g,'…'))+'</td><td>'+esc(r.date?fmtDate(r.date):'—')+'</td><td><button class="btn soft sm" data-pdf="'+r.id+'" type="button">PDF</button> <button class="btn soft sm" data-edit="'+r.id+'" type="button">تعديل</button> <button class="x" style="width:36px" data-rm="'+r.id+'" type="button" aria-label="حذف">×</button></td></tr>').join('')
+   :'<tr><td colspan="5" class="empty">لا توجد محفوظات'+(qq?' تطابق البحث':' بعد.')+'</td></tr>';
+ }
+ q('q').addEventListener('input',renderList);
+ q('body').addEventListener('click',e=>{
+  const g=a=>{const b=e.target.closest('['+a+']');return b&&store.man.find(r=>r.id===b.getAttribute(a))};
+  let r;
+  if((r=g('data-pdf'))){exportRecs([r],'pdf');return}
+  if((r=g('data-edit'))){load(r);return}
+  if((r=g('data-rm'))){if(confirm('حذف هذا الكتاب من المحفوظات؟')){store.man=store.man.filter(x=>x.id!==r.id);if(st.editId===r.id)st.editId=null;saveList();renderList()}}
+ });
+ const pf=pref();
+ fillDesigns(pf.design);fillSizes(pf.size);q('fs').value=pf.fs||designMetrics(q('design').value,'man').fs;q('dy').value=pf.dy||0;
+ q('date').value=todayISO();q('rdate').value=todayISO();
+ applyType(false);renderList();
+ return {open(){stg.fit(pageSpec(read()).h);render();renderList()},load};
+}
+const MANS=makeManualSection();
+
+
+
+
 /* ---------- recent recipients + automatic outgoing number ---------- */
 store.tolist=LS.get('inzar.tolist',[]);
 function refreshToList(){$('#toList').innerHTML=store.tolist.map(x=>'<option value="'+esc(x)+'"></option>').join('')}
@@ -2109,7 +2903,7 @@ document.addEventListener('click',e=>{
  const inp=$('#'+b.dataset.autono),v=fmtOutNo(parseInt(store.settings.outNext,10)||1);
  inp.value=v;inp.dataset.auto=v;inp.dispatchEvent(new Event('input',{bubbles:true}));
 });
-['g_no','c_no','sit_no','stu_no','stp_no','oth_no'].forEach(addAutoBtn);
+['g_no','c_no','sit_no','stu_no','stp_no','oth_no','rel_no','mub_no','man_no'].forEach(addAutoBtn);
 refreshToList();
 
 
@@ -2205,9 +2999,9 @@ function expPageHTML(rec){
  const copies=(rec.copies&&rec.copies.length?rec.copies:['المديرية العامة للتربية في {المحافظة} / قسم التعليم العام والملاك (للتفضل بالعلم).','شعبة الإحصاء والتخطيط في المديرية.','الإرشاد التربوي / لإجراء اللازم.','سجل القيد العام وإضبارة الطالب.']).map(x=>'<div>• '+esc(x).split('{المحافظة}').join(prov)+'</div>').join('');
  const warns=[0,1,2].map(i=>{const w=(rec.w||[])[i]||{};return '<div class="xd"><span class="n">'+D(String(i+1))+'</span><span>'+EXN[i]+' بالعدد ('+nT(w.n)+') في ('+dT(w.d)+').</span></div>'}).join('');
  return '<div class="'+cls2+'"'+(sty?' style="'+sty+'"':'')+'><div class="xband"></div><div class="xin"'+xin+'>'+
- (rec.wm?'<img class="wmk" src="'+EXLOGO+'" alt="">':'')+
+ (rec.wm?'<img class="wmk" src="'+expLogoSrc()+'" alt="">':'')+
  '<div class="xh"><div class="xr"><b>جمهورية العراق</b><b>وزارة التربية</b><span>المديرية العامة للتربية في محافظة '+prov+'</span><span class="sch">إدارة '+esc(school)+'</span></div>'+
- '<div class="xm">'+(rec.logo===false?'':'<img src="'+EXLOGO+'" alt="">')+'</div>'+
+ '<div class="xm">'+(rec.logo===false?'':'<img src="'+expLogoSrc()+'" alt="">')+'</div>'+
  '<div class="xl"><div class="xe">'+enL.map((l,i)=>i<2?'<b>'+esc(l)+'</b>':'<span'+(i===enL.length-1&&i>=3?' class="esch"':'')+'>'+esc(l)+'</span>').join('')+'</div>'+
  '<div class="xmt"><div><span>العدد:</span><span class="v">'+(rec.outNo?D(esc(rec.outNo)):'')+'</span></div><div><span>التاريخ:</span><span class="v">'+(rec.date?D(fmtDate(rec.date)):'')+'</span></div></div></div></div>'+
  '<div class="xto">إلى / '+toTxt+'</div>'+
@@ -2314,7 +3108,10 @@ const HOME_SECS=[
  ['stu','استمرارية طالب',()=>store.lt.stu,r=>(r.grade||'')+' — '+(r.year||'')],
  ['stp','استمرارية طالب + صورة',()=>store.lt.stp,r=>(r.grade||'')+' — '+(r.year||'')],
  ['med','تأييد الفحص الطبي',()=>store.lt.med,r=>(r.grade||'')+' — '+(r.to||'')],
- ['oth','كتب أخرى',()=>store.oth,r=>(OTH[r.otype]||{name:''}).name]
+ ['oth','كتب أخرى',()=>store.oth,r=>(OTH[r.otype]||{name:''}).name],
+ ['rel','انفكاك موظف / مدرس',()=>store.rel,r=>(REL[r.rtype]||{name:''}).name],
+ ['mub','مباشرة موظف / مدرس',()=>store.mub,r=>(r.pk||'')],
+ ['man','كتاب يدوي',()=>store.man,r=>(MAN_LIB[r.mtype]||{name:''}).name]
 ];
 let HOME_ITEMS=[];
 function homeItems(){
@@ -2344,7 +3141,7 @@ $('#tab-home').addEventListener('click',e=>{
  if(o){
   const it=HOME_ITEMS[+o.dataset.hopen];if(!it)return;
   show(it.tab);
-  if(it.tab==='grad')loadGrad(it.r);else if(it.tab==='cont')loadCont(it.r);else if(it.tab==='oth')OTHS.load(it.r);else if(LTS[it.tab])LTS[it.tab].load(it.r);
+  if(it.tab==='grad')loadGrad(it.r);else if(it.tab==='cont')loadCont(it.r);else if(it.tab==='oth')OTHS.load(it.r);else if(it.tab==='rel')RELS.load(it.r);else if(it.tab==='mub')MUBS.load(it.r);else if(it.tab==='man')MANS.load(it.r);else if(LTS[it.tab])LTS[it.tab].load(it.r);
  }
 });
 
@@ -2375,7 +3172,7 @@ $('#bkFile').addEventListener('change',e=>{
 bkInfo();
 
 /* ---------- section locks ---------- */
-const SECS={create:'إنشاء الإنذارات',grad:'تأييد تخرج',cont:'استمرارية مدرس/موظف',oth:'كتب أخرى',sit:'واقع الحال',stu:'استمرارية طالب',stp:'استمرارية طالب + صورة',med:'تأييد الفحص الطبي',seat:'موزع الجلوس',archive:'الأرشيف',settings:'الإعدادات'};
+const SECS={create:'إنشاء الإنذارات',grad:'تأييد تخرج',cont:'استمرارية مدرس/موظف',oth:'كتب أخرى',rel:'انفكاك موظف / مدرس',mub:'مباشرة موظف / مدرس',man:'كتابة كتاب يدوي',sit:'واقع الحال',stu:'استمرارية طالب',stp:'استمرارية طالب + صورة',med:'تأييد الفحص الطبي',seat:'موزع الجلوس',archive:'الأرشيف',settings:'الإعدادات'};
 store.locks=LS.get('inzar.locks',{});
 const unlocked=new Set();
 let curTab='home',idleT,fails=0,failUntil=0;
@@ -2406,13 +3203,13 @@ function resetIdle(){
 }
 ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));
 function lockAll(){unlocked.clear();show(curTab)}
-const PAGES={home:['الرئيسية','ملخص ما أُنشئ وبحث شامل في كل الأقسام'],create:['إنذار وتعهد','وصل إنذار غياب ووصل تعهد على ورقة واحدة'],grad:['تأييد تخرج','تأييد تخرج مع جدول الدرجات والمعدل'],cont:['استمرارية مدرس / موظف','تأييد استمرارية الدوام للمدرسين والموظفين'],sit:['واقع الحال','واقع حال الطالب مع سنوات الرسوب'],stu:['استمرارية طالب','تأييد استمرارية طالب بحجم الوصل'],stp:['استمرارية طالب بصورة','تأييد استمرارية طالب مع صورته'],med:['تأييد الفحص الطبي','كتاب للطالب إلى مركز الفحص الطبي للدخول إلى الجامعة'],oth:['كتب أخرى','استدعاء ولي أمر، حسن سلوك، مباشرة، شكر، نقل'],seat:['موزع الجلوس','توزيع جلوس الطلاب على القاعات'],archive:['الأرشيف','أرشيف الوصولات وتصدير البيانات'],settings:['الإعدادات','المدرسة والترقيم والقفل والنسخ الاحتياطي']};
+const PAGES={home:['الرئيسية','ملخص ما أُنشئ وبحث شامل في كل الأقسام'],create:['إنذار وتعهد','وصل إنذار غياب ووصل تعهد على ورقة واحدة'],grad:['تأييد تخرج','تأييد تخرج مع جدول الدرجات والمعدل'],cont:['استمرارية مدرس / موظف','تأييد استمرارية الدوام للمدرسين والموظفين'],sit:['واقع الحال','واقع حال الطالب مع سنوات الرسوب'],stu:['استمرارية طالب','تأييد استمرارية طالب بحجم الوصل'],stp:['استمرارية طالب بصورة','تأييد استمرارية طالب مع صورته'],med:['تأييد الفحص الطبي','كتاب للطالب إلى مركز الفحص الطبي للدخول إلى الجامعة'],oth:['كتب أخرى','استدعاء ولي أمر، حسن سلوك، مباشرة، شكر، نقل'],rel:['انفكاك موظف / مدرس','انفكاك موظف أو مدرس (ملاك أو عقد) وانفكاك الإحالة إلى التقاعد'],mub:['مباشرة موظف / مدرس','مباشرة موظف أو مدرس (ملاك أو عقد) في المدرسة'],man:['كتابة كتاب يدوي','اكتب أي كتاب بحرية، أو ابدأ من قالب جاهز من كل الأقسام'],seat:['موزع الجلوس','توزيع جلوس الطلاب على القاعات'],archive:['الأرشيف','أرشيف الوصولات وتصدير البيانات'],settings:['الإعدادات','المدرسة والترقيم والقفل والنسخ الاحتياطي']};
 function show(t){
  curTab=t;
  {const pg=PAGES[t];if(pg){$('#pageTitle').textContent=pg[0];$('#pageSub').textContent=pg[1]}}
  $$('.tabs button[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  const lk=isLocked(t);
- ['home','create','grad','cont','sit','stu','stp','med','oth','seat','archive','settings'].forEach(k=>$('#tab-'+k).hidden=k!==t||lk);
+ ['home','create','grad','cont','sit','stu','stp','med','oth','rel','mub','man','seat','archive','settings'].forEach(k=>$('#tab-'+k).hidden=k!==t||lk);
  $('#lockView').hidden=!lk;
  updateLockUI();
  if(lk){
@@ -2421,12 +3218,16 @@ function show(t){
  }
  if(t==='home')renderHome();
  if(t==='oth')OTHS.open();
+ if(t==='rel')RELS.open();
+ if(t==='mub')MUBS.open();
+ if(t==='man')MANS.open();
  if(t==='create'){fitStage();try{expRefresh()}catch(e){console.error(e)}}
  if(t==='grad'){fitStage2();renderGradPreview();renderGrads()}
  if(t==='cont'){fitStage3();renderContPreview();renderConts()}
  if(t==='sit'||t==='stu'||t==='stp'||t==='med')LTS[t].open();
  if(t==='seat')openSeat();
  if(t==='archive')renderArchive();
+ if(t==='settings')lgSync();
  if(t==='settings'){loadSettingsForm();renderLockPanel()}
  window.scrollTo(0,0);resetIdle();
 }
@@ -2507,7 +3308,7 @@ function renderMarkInputs(){
 function gradRec(){
  const g=$('#g_grade').value,sj=GSUBJ[g],marks={};
  sj.r.concat(sj.l).forEach(n=>{marks[n]=G.marks[n]||''});
- return {kind:'grad',tpl:'grad',id:G.editId||uid(),to:$('#g_to').value.trim(),no:$('#g_no').value.trim(),date:$('#g_date').value,name:$('#g_name').value.trim(),dob:$('#g_dob').value,grade:g,year:$('#g_year').value,exam:toEn($('#g_exam').value.trim()),res:$('#g_res').value,round:$('#g_round').value,photo:G.photo,marks,avg:$('#g_avg').value.trim(),fs:{txt:+$('#g_fst').value||15.5,tbl:+$('#g_fsb').value||100},frame:store.frames.grad.sel,nameOn:!!store.frames.grad.nameOn,snap:{director:store.settings.director,digits:store.settings.digits,school:store.settings.school,schoolEn:store.settings.schoolEn},created:Date.now()};
+ return {kind:'grad',tpl:'grad',id:G.editId||uid(),to:$('#g_to').value.trim(),no:$('#g_no').value.trim(),date:$('#g_date').value,name:$('#g_name').value.trim(),dob:$('#g_dob').value,grade:g,year:$('#g_year').value,exam:toEn($('#g_exam').value.trim()),res:$('#g_res').value,round:$('#g_round').value,purpose:$('#g_purpose').value.trim(),docs:[0,1,2,3].map(i=>({n:$('#g_d'+i+'_n').value.trim(),no:$('#g_d'+i+'_no').value.trim(),d:$('#g_d'+i+'_d').value,by:$('#g_d'+i+'_by').value.trim()})),fail:$('#g_fail').value.trim(),leaveD:$('#g_leave').value,leaveY:$('#g_leavey').value.trim(),photo:G.photo,marks,avg:$('#g_avg').value.trim(),fs:{txt:+$('#g_fst').value||15.5,tbl:+$('#g_fsb').value||100},frame:store.frames.grad.sel,nameOn:!!store.frames.grad.nameOn,snap:{director:store.settings.director,digits:store.settings.digits,school:store.settings.school,schoolEn:store.settings.schoolEn},created:Date.now()};
 }
 function numWords(n){
  n=Math.floor(n);if(n===0)return 'صفر';
@@ -2541,17 +3342,28 @@ function gradPageHTML(rec){
  const av='<div class="gr av"><span>المعدل</span><b>'+D(esc(rec.avg||autoAvg))+'</b><i></i></div>';
  const totHtml='<div class="g-tot"><span class="tl">المجموع</span><span class="tn">'+(filled.length?D(String(tot)):'')+'</span><span class="tw">'+(filled.length?esc(markWords(String(tot)))+' درجة فقط':'')+'</span></div>';
  const ok=rec.res==='النجاح';
- return '<div class="page t-grad'+frClass('grad',fe)+'">'+(fe==='default'?gradDefName(sn):(rec.nameOn?nameOverlay('navy',sn):''))+
+ const dc=(rec.docs||[]).filter(r=>r&&(r.n||r.no||r.d||r.by)),hasFl=!!(rec.fail||rec.leaveD||rec.leaveY),hasX=!!(rec.purpose||dc.length||hasFl);
+ let exH='';
+ if(hasX){
+  const lines=(rec.purpose?1:0)+(dc.length?dc.length+1:0)+(hasFl?1:0),rh=Math.max(17,Math.min(22,Math.floor(116/lines))),fz=Math.max(10,Math.round(rh*.6*10)/10);
+  const it=(l,v)=>'<span style="margin-left:22px"><span class="hl">'+l+'</span> <b>'+v+'</b></span>';
+  exH='<div class="g-ex" style="--rh:'+rh+'px;font-size:'+fz+'px">'+
+   (rec.purpose?'<div class="gx-l">'+it('الغرض من الوثيقة:',D(esc(rec.purpose)))+'</div>':'')+
+   (dc.length?'<div class="gx-h"><span class="c1">الوثيقة</span><span class="c2">الرقم</span><span class="c3">التاريخ</span><span class="c4">الجهة</span></div>'+dc.map(r=>'<div class="gx-r"><span class="c1">'+D(esc(r.n))+'</span><span class="c2">'+D(esc(r.no))+'</span><span class="c3">'+(r.d?D(fmtDate(r.d)):'')+'</span><span class="c4">'+D(esc(r.by))+'</span></div>').join(''):'')+
+   (hasFl?'<div class="gx-l">'+(rec.fail?it('سنوات الرسوب:',D(esc(rec.fail))):'')+(rec.leaveD?it('تاريخ ترك المدرسة:',D(fmtDate(rec.leaveD))):'')+(rec.leaveY?it('سنوات الترك:',D(esc(rec.leaveY))):'')+'</div>':'')+
+  '</div>';
+ }
+ return '<div class="page t-grad'+frClass('grad',fe)+'">'+logoOverlay('grad')+(fe==='default'?gradDefName(sn):(rec.nameOn?nameOverlay('navy',sn):''))+
   '<div class="g-no">'+D(esc(rec.no||''))+'</div><div class="g-dt">'+(rec.date?D(fmtDate(rec.date)):'')+'</div>'+
   '<div class="g-photo"'+(rec.photo?' style="background-image:url('+rec.photo+')"':'')+'></div>'+
-  '<div class="g-txt" style="font-size:'+fs.txt+'px"><div class="sp"></div>'+
+  '<div class="g-txt" style="font-size:'+fs.txt+'px'+(hasX?';height:262px':'')+'"><div class="sp"></div>'+
    '<div class="hc"><div><span class="hl">إلى /</span> '+val(rec.to,230)+'</div>'+
    '<div><span class="hl">الموضوع /</span> <b>تأييد تخرج</b></div></div>'+
    '<div><span class="hl">تحية طيبة...</span></div>'+
    '<div class="para">نؤيد لكم بأن الطالب ('+val(rec.name,170)+') الملصقة صورته أعلاه، المولود بتاريخ ('+val(rec.dob?fmtDate(rec.dob):'',90,true)+')، أحد طلاب مدرستنا في الصف ('+val(rec.grade,90)+') للعام الدراسي ('+val(rec.year,90,true)+')، دخل الامتحان الوزاري ورقمه الامتحاني ('+val(rec.exam,90,true)+')، وكانت نتيجته ('+val(rec.res,50)+') في الدور ('+val(rec.round,50)+')، وحاز على الدرجات المدرجة أدناه، وبناءً على طلبه زُوِّد بهذا التأييد.</div></div>'+
-  '<div class="g-box" style="--tf:'+(fs.tbl/100)+'"><div class="g-bt">الدرجات</div><div class="g-tbls">'+tbl(sj.r.map(mk).join(''))+tbl(sj.l.map(mk).join('')+av)+'</div>'+totHtml+
+  '<div class="g-box" style="--tf:'+(fs.tbl/100)+(hasX?';top:584px':'')+'"><div class="g-bt">الدرجات</div><div class="g-tbls">'+tbl(sj.r.map(mk).join(''))+tbl(sj.l.map(mk).join('')+av)+'</div>'+totHtml+
    '<div class="g-sum '+(ok?'ok':'no')+'">النتيجة: <b>'+esc(rec.res)+'</b> — الدور <b>'+esc(rec.round)+'</b></div></div>'+
-  '<div class="g-dir">'+esc(sn.director)+'</div></div>';
+  exH+'<div class="g-dir">'+esc(sn.director)+'</div></div>';
 }
 const stage2=$('#stage2'),tilt2=$('#tilt2');
 let sc2=.6,rx2=6,ry2=-8,gq;
@@ -2617,7 +3429,7 @@ $('#gPdf').onclick=()=>gradGenerate('pdf');
 $('#gPrint').onclick=()=>gradGenerate('print');
 function clearGrad(){
  G.photo='';G.editId=null;G.marks={};
- ['g_to','g_no','g_name','g_dob','g_exam','g_avg'].forEach(id=>$('#'+id).value='');
+ ['g_to','g_no','g_name','g_dob','g_exam','g_avg','g_purpose','g_fail','g_leave','g_leavey'].concat([0,1,2,3].flatMap(i=>['g_d'+i+'_n','g_d'+i+'_no','g_d'+i+'_d','g_d'+i+'_by'])).forEach(id=>$('#'+id).value='');
  $('#g_photo').value='';$('#g_date').value=todayISO();$('#g_fst').value=15.5;$('#g_fsb').value=100;$('#g_grade').selectedIndex=0;$('#g_res').selectedIndex=0;$('#g_round').selectedIndex=0;
  fillYears();renderMarkInputs();renderGradPreview();
 }
@@ -2626,7 +3438,11 @@ function loadGrad(r){
  G.editId=r.id;G.photo=r.photo||'';G.marks=Object.assign({},r.marks||{});
  store.frames.grad.sel=r.frame||'default';store.frames.grad.nameOn=!!r.nameOn;saveFrames();renderFrameBox('grad');
  $('#g_to').value=r.to||'';$('#g_no').value=r.no||'';$('#g_date').value=r.date||todayISO();$('#g_name').value=r.name||'';$('#g_dob').value=r.dob||'';
- $('#g_grade').value=r.grade;$('#g_exam').value=r.exam||'';$('#g_res').value=r.res;$('#g_round').value=r.round;$('#g_avg').value=r.avg||'';$('#g_fst').value=(r.fs&&r.fs.txt)||15.5;$('#g_fsb').value=(r.fs&&r.fs.tbl)||100;
+ $('#g_grade').value=r.grade;$('#g_exam').value=r.exam||'';$('#g_res').value=r.res;$('#g_round').value=r.round;$('#g_avg').value=r.avg||'';
+ {const d=r.docs||[];[0,1,2,3].forEach(i=>{const x=d[i]||{};$('#g_d'+i+'_n').value=x.n||'';$('#g_d'+i+'_no').value=x.no||'';$('#g_d'+i+'_d').value=x.d||'';$('#g_d'+i+'_by').value=x.by||''});
+  $('#g_purpose').value=r.purpose||'';$('#g_fail').value=r.fail||'';$('#g_leave').value=r.leaveD||'';$('#g_leavey').value=r.leaveY||'';
+  $('#g_more').open=!!(r.purpose||r.fail||r.leaveD||r.leaveY||d.some(x=>x&&(x.n||x.no||x.d||x.by)))}
+ $('#g_fst').value=(r.fs&&r.fs.txt)||15.5;$('#g_fsb').value=(r.fs&&r.fs.tbl)||100;
  fillYears();if([...$('#g_year').options].some(o=>o.value===r.year))$('#g_year').value=r.year;
  renderMarkInputs();renderGradPreview();window.scrollTo(0,0);toast('تم تحميل التأييد للتعديل');
 }
